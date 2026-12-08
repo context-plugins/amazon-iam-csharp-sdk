@@ -1,0 +1,21 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonIam.Core.Models;
+
+namespace AmazonIam.Models;
+
+public record GetInstanceProfileRequest
+{
+    /// <summary>
+    /// The name of the instance profile to get information about. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
+    /// </summary>
+    [JsonPropertyName("InstanceProfileName")]
+    public required string InstanceProfileName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}

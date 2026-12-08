@@ -1,0 +1,27 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonIam.Core.Models;
+
+namespace AmazonIam.Models;
+
+public record ActionDeleteInstanceProfileRequest
+{
+    [JsonPropertyName("Action")]
+    public string Action { get; } = "DeleteInstanceProfile";
+
+    [JsonPropertyName("Version")]
+    public string Version { get; } = "2010-05-08";
+
+    /// <summary>
+    /// The name of the instance profile to delete. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
+    /// </summary>
+    [JsonPropertyName("InstanceProfileName")]
+    public required string InstanceProfileName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}

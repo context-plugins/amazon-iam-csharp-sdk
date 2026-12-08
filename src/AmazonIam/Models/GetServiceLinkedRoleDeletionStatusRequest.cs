@@ -1,0 +1,21 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonIam.Core.Models;
+
+namespace AmazonIam.Models;
+
+public record GetServiceLinkedRoleDeletionStatusRequest
+{
+    /// <summary>
+    /// The deletion task identifier. This identifier is returned by the DeleteServiceLinkedRole operation in the format task/aws-service-role///.
+    /// </summary>
+    [JsonPropertyName("DeletionTaskId")]
+    public required string DeletionTaskId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
