@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetHumanReadableSummaryRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetHumanReadableSummary";
+    public string Action { get; private init; } = "GetHumanReadableSummary";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// Arn of the entity to be summarized. At this time, the only supported entity type is delegation-request

@@ -12,6 +12,7 @@ Accessor: `client.AccountPasswordPolicy` · Source: `src/AmazonIam/Api/AccountPa
 - **Signature**: `DeleteAccountPasswordPolicy(DeleteAccountPasswordPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAccountPasswordPolicyError>> DeleteAccountPasswordPolicyAsResult(DeleteAccountPasswordPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAccountPasswordPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.AccountPasswordPolicy` · Source: `src/AmazonIam/Api/AccountPa
 - **Signature**: `GetAccountPasswordPolicy(GetAccountPasswordPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetAccountPasswordPolicyError>> GetAccountPasswordPolicyAsResult(GetAccountPasswordPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccountPasswordPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.AccountPasswordPolicy` · Source: `src/AmazonIam/Api/AccountPa
 - **Signature**: `UpdateAccountPasswordPolicy(UpdateAccountPasswordPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateAccountPasswordPolicyError>> UpdateAccountPasswordPolicyAsResult(UpdateAccountPasswordPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAccountPasswordPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

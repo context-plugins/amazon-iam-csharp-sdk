@@ -7,11 +7,13 @@ namespace AmazonIam.Models;
 
 public record ActionGenerateServiceLastAccessedDetailsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GenerateServiceLastAccessedDetails";
+    public string Action { get; private init; } = "GenerateServiceLastAccessedDetails";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The ARN of the IAM resource (user, group, role, or managed policy) used to generate information about when the resource was last used in an attempt to access an Amazon Web Services service.

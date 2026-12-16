@@ -5,11 +5,13 @@ namespace AmazonIam.Models;
 
 public record ActionGenerateCredentialReportRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GenerateCredentialReport";
+    public string Action { get; private init; } = "GenerateCredentialReport";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

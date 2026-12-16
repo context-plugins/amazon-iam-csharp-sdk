@@ -5,11 +5,13 @@ namespace AmazonIam.Models;
 
 public record ActionListDelegationRequestsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ListDelegationRequests";
+    public string Action { get; private init; } = "ListDelegationRequests";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The owner ID to filter delegation requests by.

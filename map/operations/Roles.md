@@ -12,6 +12,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `AddRoleToInstanceProfile(AddRoleToInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AddRoleToInstanceProfileError>> AddRoleToInstanceProfileAsResult(AddRoleToInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddRoleToInstanceProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `AssumeRole2(AssumeRole2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AssumeRole2Error>> AssumeRole2AsResult(AssumeRole2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssumeRole2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `CreateRole(CreateRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateRoleError>> CreateRoleAsResult(CreateRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +61,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `DeleteRole(DeleteRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteRoleError>> DeleteRoleAsResult(DeleteRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +77,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `GetRole(GetRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetRoleError>> GetRoleAsResult(GetRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +93,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `ListRoles(ListRolesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListRolesError>> ListRolesAsResult(ListRolesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRolesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -103,6 +109,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `RemoveRoleFromInstanceProfile(RemoveRoleFromInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RemoveRoleFromInstanceProfileError>> RemoveRoleFromInstanceProfileAsResult(RemoveRoleFromInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveRoleFromInstanceProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,6 +125,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `TagRole(TagRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagRoleError>> TagRoleAsResult(TagRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -133,6 +141,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `UntagRole(UntagRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagRoleError>> UntagRoleAsResult(UntagRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -148,6 +157,7 @@ Accessor: `client.Roles` · Source: `src/AmazonIam/Api/Roles.cs` · 10 operation
 - **Signature**: `UpdateRole(UpdateRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateRoleError>> UpdateRoleAsResult(UpdateRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

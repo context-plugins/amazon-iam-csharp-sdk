@@ -5,11 +5,13 @@ namespace AmazonIam.Models;
 
 public record ActionListAccountAliasesRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ListAccountAliases";
+    public string Action { get; private init; } = "ListAccountAliases";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call should start.

@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionListVirtualMfaDevicesRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ListVirtualMFADevices";
+    public string Action { get; private init; } = "ListVirtualMFADevices";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The status (Unassigned or Assigned) of the devices to list. If you do not specify an AssignmentStatus, the operation defaults to Any, which lists both assigned and unassigned virtual MFA devices.,

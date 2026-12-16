@@ -12,6 +12,7 @@ Accessor: `client.DelegationRequestApi` · Source: `src/AmazonIam/Api/Delegation
 - **Signature**: `AcceptDelegationRequest(AcceptDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AcceptDelegationRequestError>> AcceptDelegationRequestAsResult(AcceptDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AcceptDelegationRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.DelegationRequestApi` · Source: `src/AmazonIam/Api/Delegation
 - **Signature**: `AssociateDelegationRequest(AssociateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AssociateDelegationRequestError>> AssociateDelegationRequestAsResult(AssociateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateDelegationRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.DelegationRequestApi` · Source: `src/AmazonIam/Api/Delegation
 - **Signature**: `CreateDelegationRequest(CreateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateDelegationRequestError>> CreateDelegationRequestAsResult(CreateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDelegationRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.DelegationRequestApi` · Source: `src/AmazonIam/Api/Delegation
 - **Signature**: `GetDelegationRequest(GetDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDelegationRequestError>> GetDelegationRequestAsResult(GetDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDelegationRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.DelegationRequestApi` · Source: `src/AmazonIam/Api/Delegation
 - **Signature**: `ListDelegationRequests(ListDelegationRequestsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDelegationRequestsError>> ListDelegationRequestsAsResult(ListDelegationRequestsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDelegationRequestsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.DelegationRequestApi` · Source: `src/AmazonIam/Api/Delegation
 - **Signature**: `RejectDelegationRequest(RejectDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RejectDelegationRequestError>> RejectDelegationRequestAsResult(RejectDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RejectDelegationRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.DelegationRequestApi` · Source: `src/AmazonIam/Api/Delegation
 - **Signature**: `UpdateDelegationRequest(UpdateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateDelegationRequestError>> UpdateDelegationRequestAsResult(UpdateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDelegationRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

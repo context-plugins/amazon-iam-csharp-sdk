@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetRoleTemplateVersionRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetRoleTemplateVersion";
+    public string Action { get; private init; } = "GetRoleTemplateVersion";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the role template whose version you want to retrieve. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.

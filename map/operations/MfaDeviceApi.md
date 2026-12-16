@@ -12,6 +12,7 @@ Accessor: `client.MfaDeviceApi` · Source: `src/AmazonIam/Api/MfaDeviceApi.cs` �
 - **Signature**: `EnableMfaDevice(EnableMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, EnableMfaDeviceError>> EnableMfaDeviceAsResult(EnableMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EnableMfaDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.MfaDeviceApi` · Source: `src/AmazonIam/Api/MfaDeviceApi.cs` �
 - **Signature**: `GetMfaDevice(GetMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetMfaDeviceError>> GetMfaDeviceAsResult(GetMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMfaDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.MfaDeviceApi` · Source: `src/AmazonIam/Api/MfaDeviceApi.cs` �
 - **Signature**: `ListMfaDevices(ListMfaDevicesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListMfaDevicesError>> ListMfaDevicesAsResult(ListMfaDevicesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListMfaDevicesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.MfaDeviceApi` · Source: `src/AmazonIam/Api/MfaDeviceApi.cs` �
 - **Signature**: `TagMfaDevice(TagMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagMfaDeviceError>> TagMfaDeviceAsResult(TagMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagMfaDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.MfaDeviceApi` · Source: `src/AmazonIam/Api/MfaDeviceApi.cs` �
 - **Signature**: `UntagMfaDevice(UntagMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagMfaDeviceError>> UntagMfaDeviceAsResult(UntagMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagMfaDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

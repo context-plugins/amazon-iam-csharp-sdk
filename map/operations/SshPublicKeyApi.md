@@ -12,6 +12,7 @@ Accessor: `client.SshPublicKeyApi` · Source: `src/AmazonIam/Api/SshPublicKeyApi
 - **Signature**: `DeleteSshPublicKey(DeleteSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteSshPublicKeyError>> DeleteSshPublicKeyAsResult(DeleteSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSshPublicKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.SshPublicKeyApi` · Source: `src/AmazonIam/Api/SshPublicKeyApi
 - **Signature**: `GetSshPublicKey(GetSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetSshPublicKeyError>> GetSshPublicKeyAsResult(GetSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSshPublicKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.SshPublicKeyApi` · Source: `src/AmazonIam/Api/SshPublicKeyApi
 - **Signature**: `ListSshPublicKeys(ListSshPublicKeysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListSshPublicKeysError>> ListSshPublicKeysAsResult(ListSshPublicKeysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSshPublicKeysError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.SshPublicKeyApi` · Source: `src/AmazonIam/Api/SshPublicKeyApi
 - **Signature**: `UpdateSshPublicKey(UpdateSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateSshPublicKeyError>> UpdateSshPublicKeyAsResult(UpdateSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSshPublicKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

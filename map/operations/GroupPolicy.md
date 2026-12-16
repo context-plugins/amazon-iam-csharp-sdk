@@ -12,6 +12,7 @@ Accessor: `client.GroupPolicy` · Source: `src/AmazonIam/Api/GroupPolicy.cs` · 
 - **Signature**: `AttachGroupPolicy(AttachGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AttachGroupPolicyError>> AttachGroupPolicyAsResult(AttachGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AttachGroupPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.GroupPolicy` · Source: `src/AmazonIam/Api/GroupPolicy.cs` · 
 - **Signature**: `DeleteGroupPolicy(DeleteGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteGroupPolicyError>> DeleteGroupPolicyAsResult(DeleteGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteGroupPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.GroupPolicy` · Source: `src/AmazonIam/Api/GroupPolicy.cs` · 
 - **Signature**: `DetachGroupPolicy(DetachGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DetachGroupPolicyError>> DetachGroupPolicyAsResult(DetachGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DetachGroupPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.GroupPolicy` · Source: `src/AmazonIam/Api/GroupPolicy.cs` · 
 - **Signature**: `GetGroupPolicy(GetGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetGroupPolicyError>> GetGroupPolicyAsResult(GetGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGroupPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.GroupPolicy` · Source: `src/AmazonIam/Api/GroupPolicy.cs` · 
 - **Signature**: `ListGroupPolicies(ListGroupPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListGroupPoliciesError>> ListGroupPoliciesAsResult(ListGroupPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListGroupPoliciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.GroupPolicy` · Source: `src/AmazonIam/Api/GroupPolicy.cs` · 
 - **Signature**: `PutGroupPolicy(PutGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutGroupPolicyError>> PutGroupPolicyAsResult(PutGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutGroupPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

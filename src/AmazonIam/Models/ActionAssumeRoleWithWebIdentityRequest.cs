@@ -8,11 +8,13 @@ namespace AmazonIam.Models;
 
 public record ActionAssumeRoleWithWebIdentityRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "AssumeRoleWithWebIdentity";
+    public string Action { get; private init; } = "AssumeRoleWithWebIdentity";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the role that the caller is assuming. Additional considerations apply to Amazon Cognito identity pools that assume cross-account IAM roles. The trust policies of these roles must accept the cognito-identity.amazonaws.com service principal and must contain the cognito-identity.amazonaws.com:aud condition key to restrict role assumption to users from your intended identity pools. A policy that trusts Amazon Cognito identity pools without this condition creates a risk that a user from an unintended identity pool can assume the role. For more information, see Trus

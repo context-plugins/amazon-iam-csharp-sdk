@@ -54,6 +54,32 @@ public sealed class Enable
             cancellationToken);
 
     /// <summary>
+    /// Enable Crl
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CrlDetailResponse"/> of <see cref="EnableCrlError"/> instance.</returns>
+    /// <remarks>
+    /// Enables a certificate revocation list (CRL). When enabled, certificates stored in the CRL are unauthorized to receive session credentials. Required permissions: rolesanywhere:EnableCrl.
+    /// </remarks>
+    public Task<ApiResult<CrlDetailResponse, EnableCrlError>> EnableCrlAsResult(EnableCrlRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAwsIdentityAndAccessManagementCrlApi("/crl/{crlId}/enable"),
+            [new TemplateParam("crlId", request.CrlId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<CrlDetailResponse>(),
+            EnableCrlError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Enable Profile
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class Enable
             cancellationToken);
 
     /// <summary>
+    /// Enable Profile
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ProfileDetailResponse"/> of <see cref="EnableProfileError"/> instance.</returns>
+    /// <remarks>
+    /// Enables temporary credential requests for a profile. Required permissions: rolesanywhere:EnableProfile.
+    /// </remarks>
+    public Task<ApiResult<ProfileDetailResponse, EnableProfileError>> EnableProfileAsResult(EnableProfileRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAwsIdentityAndAccessManagementCrlApi("/profile/{profileId}/enable"),
+            [new TemplateParam("profileId", request.ProfileId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<ProfileDetailResponse>(),
+            EnableProfileError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Enable Trust Anchor
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class Enable
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAwsIdentityAndAccessManagementCrlApi("/trustanchor/{trustAnchorId}/enable"),
+            [new TemplateParam("trustAnchorId", request.TrustAnchorId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<TrustAnchorDetailResponse>(),
+            EnableTrustAnchorError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Enable Trust Anchor
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustAnchorDetailResponse"/> of <see cref="EnableTrustAnchorError"/> instance.</returns>
+    /// <remarks>
+    /// Enables a trust anchor. When enabled, certificates in the trust anchor chain are authorized for trust validation. Required permissions: rolesanywhere:EnableTrustAnchor.
+    /// </remarks>
+    public Task<ApiResult<TrustAnchorDetailResponse, EnableTrustAnchorError>> EnableTrustAnchorAsResult(EnableTrustAnchorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAwsIdentityAndAccessManagementCrlApi("/trustanchor/{trustAnchorId}/enable"),
             [new TemplateParam("trustAnchorId", request.TrustAnchorId)],
             [],

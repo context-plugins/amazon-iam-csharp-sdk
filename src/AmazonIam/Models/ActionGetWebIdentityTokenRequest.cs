@@ -8,11 +8,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetWebIdentityTokenRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetWebIdentityToken";
+    public string Action { get; private init; } = "GetWebIdentityToken";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     /// <summary>
     /// The intended recipient of the web identity token. This value populates the aud claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.

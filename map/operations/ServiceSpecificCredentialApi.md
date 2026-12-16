@@ -12,6 +12,7 @@ Accessor: `client.ServiceSpecificCredentialApi` · Source: `src/AmazonIam/Api/Se
 - **Signature**: `CreateServiceSpecificCredential(CreateServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateServiceSpecificCredentialError>> CreateServiceSpecificCredentialAsResult(CreateServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateServiceSpecificCredentialError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.ServiceSpecificCredentialApi` · Source: `src/AmazonIam/Api/Se
 - **Signature**: `DeleteServiceSpecificCredential(DeleteServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteServiceSpecificCredentialError>> DeleteServiceSpecificCredentialAsResult(DeleteServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteServiceSpecificCredentialError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.ServiceSpecificCredentialApi` · Source: `src/AmazonIam/Api/Se
 - **Signature**: `ListServiceSpecificCredentials(ListServiceSpecificCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListServiceSpecificCredentialsError>> ListServiceSpecificCredentialsAsResult(ListServiceSpecificCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListServiceSpecificCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.ServiceSpecificCredentialApi` · Source: `src/AmazonIam/Api/Se
 - **Signature**: `ResetServiceSpecificCredential(ResetServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ResetServiceSpecificCredentialError>> ResetServiceSpecificCredentialAsResult(ResetServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResetServiceSpecificCredentialError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.ServiceSpecificCredentialApi` · Source: `src/AmazonIam/Api/Se
 - **Signature**: `UpdateServiceSpecificCredential(UpdateServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateServiceSpecificCredentialError>> UpdateServiceSpecificCredentialAsResult(UpdateServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateServiceSpecificCredentialError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

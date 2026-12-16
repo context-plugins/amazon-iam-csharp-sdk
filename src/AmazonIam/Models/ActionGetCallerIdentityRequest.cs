@@ -5,11 +5,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetCallerIdentityRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetCallerIdentity";
+    public string Action { get; private init; } = "GetCallerIdentity";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

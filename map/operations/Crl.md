@@ -13,6 +13,7 @@ Accessor: `client.Crl` · Source: `src/AmazonIam/Api/Crl.cs` · 5 operations
 - **Signature**: `DeleteCrl(DeleteCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CrlId`
 - **Returns**: `CrlDetailResponse`
+- **Result**: `Task<ApiResult<CrlDetailResponse, DeleteCrlError>> DeleteCrlAsResult(DeleteCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Crl` · Source: `src/AmazonIam/Api/Crl.cs` · 5 operations
 - **Signature**: `GetCrl(GetCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CrlId`
 - **Returns**: `CrlDetailResponse`
+- **Result**: `Task<ApiResult<CrlDetailResponse, GetCrlError>> GetCrlAsResult(GetCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Crl` · Source: `src/AmazonIam/Api/Crl.cs` · 5 operations
 - **Auth**: `options.Sigv4`
 - **Signature**: `ImportCrl(ImportCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CrlDetailResponse`
+- **Result**: `Task<ApiResult<CrlDetailResponse, ImportCrlError>> ImportCrlAsResult(ImportCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ImportCrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.Crl` · Source: `src/AmazonIam/Api/Crl.cs` · 5 operations
 - **Signature**: `ListCrls(ListCrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `pageSize` ← `PageSize`
 - **Returns**: `ListCrlsResponse`
+- **Result**: `Task<ApiResult<ListCrlsResponse, ListCrlsError>> ListCrlsAsResult(ListCrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCrlsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +92,7 @@ Accessor: `client.Crl` · Source: `src/AmazonIam/Api/Crl.cs` · 5 operations
 - **Signature**: `UpdateCrl(UpdateCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CrlId`
 - **Returns**: `CrlDetailResponse`
+- **Result**: `Task<ApiResult<CrlDetailResponse, UpdateCrlError>> UpdateCrlAsResult(UpdateCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

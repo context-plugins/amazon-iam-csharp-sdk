@@ -13,6 +13,7 @@ Accessor: `client.Disable` · Source: `src/AmazonIam/Api/Disable.cs` · 3 operat
 - **Signature**: `DisableCrl(DisableCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CrlId`
 - **Returns**: `CrlDetailResponse`
+- **Result**: `Task<ApiResult<CrlDetailResponse, DisableCrlError>> DisableCrlAsResult(DisableCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisableCrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Disable` · Source: `src/AmazonIam/Api/Disable.cs` · 3 operat
 - **Signature**: `DisableProfile(DisableProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProfileId`
 - **Returns**: `ProfileDetailResponse`
+- **Result**: `Task<ApiResult<ProfileDetailResponse, DisableProfileError>> DisableProfileAsResult(DisableProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisableProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Disable` · Source: `src/AmazonIam/Api/Disable.cs` · 3 operat
 - **Signature**: `DisableTrustAnchor(DisableTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TrustAnchorId`
 - **Returns**: `TrustAnchorDetailResponse`
+- **Result**: `Task<ApiResult<TrustAnchorDetailResponse, DisableTrustAnchorError>> DisableTrustAnchorAsResult(DisableTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisableTrustAnchorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

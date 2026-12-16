@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionAddClientIdToOpenIdConnectProviderRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "AddClientIDToOpenIDConnectProvider";
+    public string Action { get; private init; } = "AddClientIDToOpenIDConnectProvider";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the IAM OpenID Connect (OIDC) provider resource to add the client ID to. You can get a list of OIDC provider ARNs by using the ListOpenIDConnectProviders operation.

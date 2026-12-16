@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<CreateAccessKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessKeys.CreateAccessKeyAsResult(new CreateAccessKeyOperationRequest
+{
+    Body = new ActionCreateAccessKeyRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<CreateAccessKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateAccessKeyError](src/AmazonIam/Errors/CreateAccessKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateAccessKeyError&gt;&gt; CreateAccessKeyAsResult(CreateAccessKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<DeleteAccessKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessKeys.DeleteAccessKeyAsResult(new DeleteAccessKeyOperationRequest
+{
+    Body = new ActionDeleteAccessKeyRequest { AccessKeyId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<DeleteAccessKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessKeyError](src/AmazonIam/Errors/DeleteAccessKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccessKeyError&gt;&gt; DeleteAccessKeyAsResult(DeleteAccessKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<ListAccessKeysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessKeys.ListAccessKeysAsResult(new ListAccessKeysOperationRequest
+{
+    Body = new ActionListAccessKeysRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<ListAccessKeysError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListAccessKeysError](src/AmazonIam/Errors/ListAccessKeysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAccessKeysError&gt;&gt; ListAccessKeysAsResult(ListAccessKeysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -259,6 +334,33 @@ catch (ApiException<UpdateAccessKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessKeys.UpdateAccessKeyAsResult(new UpdateAccessKeyOperationRequest
+{
+    Body = new ActionUpdateAccessKeyRequest
+    {
+        AccessKeyId = "some example string",
+        Status = StatusVariantAkjshq.Active,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -277,6 +379,8 @@ catch (ApiException<UpdateAccessKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateAccessKeyError](src/AmazonIam/Errors/UpdateAccessKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateAccessKeyError&gt;&gt; UpdateAccessKeyAsResult(UpdateAccessKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -331,6 +435,27 @@ catch (ApiException<DeleteAccountPasswordPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountPasswordPolicy.DeleteAccountPasswordPolicyAsResult(
+    new DeleteAccountPasswordPolicyRequest { Body = new ActionDeleteAccountPasswordPolicyRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -349,6 +474,8 @@ catch (ApiException<DeleteAccountPasswordPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteAccountPasswordPolicyError](src/AmazonIam/Errors/DeleteAccountPasswordPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccountPasswordPolicyError&gt;&gt; DeleteAccountPasswordPolicyAsResult(DeleteAccountPasswordPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -399,6 +526,29 @@ catch (ApiException<GetAccountPasswordPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountPasswordPolicy.GetAccountPasswordPolicyAsResult(new GetAccountPasswordPolicyRequest
+{
+    Body = new ActionGetAccountPasswordPolicyRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -417,6 +567,8 @@ catch (ApiException<GetAccountPasswordPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetAccountPasswordPolicyError](src/AmazonIam/Errors/GetAccountPasswordPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAccountPasswordPolicyError&gt;&gt; GetAccountPasswordPolicyAsResult(GetAccountPasswordPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -467,6 +619,27 @@ catch (ApiException<UpdateAccountPasswordPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountPasswordPolicy.UpdateAccountPasswordPolicyAsResult(
+    new UpdateAccountPasswordPolicyOperationRequest { Body = new ActionUpdateAccountPasswordPolicyRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -485,6 +658,8 @@ catch (ApiException<UpdateAccountPasswordPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateAccountPasswordPolicyError](src/AmazonIam/Errors/UpdateAccountPasswordPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateAccountPasswordPolicyError&gt;&gt; UpdateAccountPasswordPolicyAsResult(UpdateAccountPasswordPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -537,6 +712,30 @@ catch (ApiException<DeleteCrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crl.DeleteCrlAsResult(new DeleteCrlRequest { CrlId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrlDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -555,6 +754,8 @@ catch (ApiException<DeleteCrlError> ex)
 **OnSuccess**: <code>[CrlDetailResponse](src/AmazonIam/Models/CrlDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteCrlError](src/AmazonIam/Errors/DeleteCrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrlDetailResponse, DeleteCrlError&gt;&gt; DeleteCrlAsResult(DeleteCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -603,6 +804,30 @@ catch (ApiException<GetCrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crl.GetCrlAsResult(new GetCrlRequest { CrlId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrlDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -621,6 +846,8 @@ catch (ApiException<GetCrlError> ex)
 **OnSuccess**: <code>[CrlDetailResponse](src/AmazonIam/Models/CrlDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetCrlError](src/AmazonIam/Errors/GetCrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrlDetailResponse, GetCrlError&gt;&gt; GetCrlAsResult(GetCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -669,6 +896,30 @@ catch (ApiException<ImportCrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crl.ImportCrlAsResult(new ImportCrlRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrlDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -687,6 +938,8 @@ catch (ApiException<ImportCrlError> ex)
 **OnSuccess**: <code>[CrlDetailResponse](src/AmazonIam/Models/CrlDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ImportCrlError](src/AmazonIam/Errors/ImportCrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrlDetailResponse, ImportCrlError&gt;&gt; ImportCrlAsResult(ImportCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -735,6 +988,30 @@ catch (ApiException<ListCrlsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crl.ListCrlsAsResult(new ListCrlsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCrlsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -753,6 +1030,8 @@ catch (ApiException<ListCrlsError> ex)
 **OnSuccess**: <code>[ListCrlsResponse](src/AmazonIam/Models/ListCrlsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListCrlsError](src/AmazonIam/Errors/ListCrlsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCrlsResponse, ListCrlsError&gt;&gt; ListCrlsAsResult(ListCrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -801,6 +1080,30 @@ catch (ApiException<UpdateCrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crl.UpdateCrlAsResult(new UpdateCrlRequest { CrlId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrlDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -819,6 +1122,8 @@ catch (ApiException<UpdateCrlError> ex)
 **OnSuccess**: <code>[CrlDetailResponse](src/AmazonIam/Models/CrlDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateCrlError](src/AmazonIam/Errors/UpdateCrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrlDetailResponse, UpdateCrlError&gt;&gt; UpdateCrlAsResult(UpdateCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -873,6 +1178,29 @@ catch (ApiException<AcceptDelegationRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DelegationRequestApi.AcceptDelegationRequestAsResult(new AcceptDelegationRequest
+{
+    Body = new ActionAcceptDelegationRequestRequest { DelegationRequestId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -891,6 +1219,8 @@ catch (ApiException<AcceptDelegationRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AcceptDelegationRequestError](src/AmazonIam/Errors/AcceptDelegationRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AcceptDelegationRequestError&gt;&gt; AcceptDelegationRequestAsResult(AcceptDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -941,6 +1271,29 @@ catch (ApiException<AssociateDelegationRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DelegationRequestApi.AssociateDelegationRequestAsResult(new AssociateDelegationRequest
+{
+    Body = new ActionAssociateDelegationRequestRequest { DelegationRequestId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -959,6 +1312,8 @@ catch (ApiException<AssociateDelegationRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AssociateDelegationRequestError](src/AmazonIam/Errors/AssociateDelegationRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateDelegationRequestError&gt;&gt; AssociateDelegationRequestAsResult(AssociateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1016,6 +1371,36 @@ catch (ApiException<CreateDelegationRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DelegationRequestApi.CreateDelegationRequestAsResult(new CreateDelegationRequest
+{
+    Body = new ActionCreateDelegationRequestRequest
+    {
+        Description = "some example string",
+        Permissions = new DelegationPermission(),
+        RequestorWorkflowId = "some example string",
+        NotificationChannel = "some example string",
+        SessionDuration = 1,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1034,6 +1419,8 @@ catch (ApiException<CreateDelegationRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateDelegationRequestError](src/AmazonIam/Errors/CreateDelegationRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDelegationRequestError&gt;&gt; CreateDelegationRequestAsResult(CreateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1084,6 +1471,29 @@ catch (ApiException<GetDelegationRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DelegationRequestApi.GetDelegationRequestAsResult(new GetDelegationRequest
+{
+    Body = new ActionGetDelegationRequestRequest { DelegationRequestId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1102,6 +1512,8 @@ catch (ApiException<GetDelegationRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetDelegationRequestError](src/AmazonIam/Errors/GetDelegationRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDelegationRequestError&gt;&gt; GetDelegationRequestAsResult(GetDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1152,6 +1564,29 @@ catch (ApiException<ListDelegationRequestsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DelegationRequestApi.ListDelegationRequestsAsResult(new ListDelegationRequestsOperationRequest
+{
+    Body = new ActionListDelegationRequestsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1170,6 +1605,8 @@ catch (ApiException<ListDelegationRequestsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListDelegationRequestsError](src/AmazonIam/Errors/ListDelegationRequestsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDelegationRequestsError&gt;&gt; ListDelegationRequestsAsResult(ListDelegationRequestsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1220,6 +1657,29 @@ catch (ApiException<RejectDelegationRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DelegationRequestApi.RejectDelegationRequestAsResult(new RejectDelegationRequest
+{
+    Body = new ActionRejectDelegationRequestRequest { DelegationRequestId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1238,6 +1698,8 @@ catch (ApiException<RejectDelegationRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RejectDelegationRequestError](src/AmazonIam/Errors/RejectDelegationRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RejectDelegationRequestError&gt;&gt; RejectDelegationRequestAsResult(RejectDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1288,6 +1750,29 @@ catch (ApiException<UpdateDelegationRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DelegationRequestApi.UpdateDelegationRequestAsResult(new UpdateDelegationRequest
+{
+    Body = new ActionUpdateDelegationRequestRequest { DelegationRequestId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1306,6 +1791,8 @@ catch (ApiException<UpdateDelegationRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateDelegationRequestError](src/AmazonIam/Errors/UpdateDelegationRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDelegationRequestError&gt;&gt; UpdateDelegationRequestAsResult(UpdateDelegationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1358,6 +1845,30 @@ catch (ApiException<DisableCrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Disable.DisableCrlAsResult(new DisableCrlRequest { CrlId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrlDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1376,6 +1887,8 @@ catch (ApiException<DisableCrlError> ex)
 **OnSuccess**: <code>[CrlDetailResponse](src/AmazonIam/Models/CrlDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DisableCrlError](src/AmazonIam/Errors/DisableCrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrlDetailResponse, DisableCrlError&gt;&gt; DisableCrlAsResult(DisableCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1424,6 +1937,33 @@ catch (ApiException<DisableProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Disable.DisableProfileAsResult(new DisableProfileRequest
+{
+    ProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1442,6 +1982,8 @@ catch (ApiException<DisableProfileError> ex)
 **OnSuccess**: <code>[ProfileDetailResponse](src/AmazonIam/Models/ProfileDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DisableProfileError](src/AmazonIam/Errors/DisableProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileDetailResponse, DisableProfileError&gt;&gt; DisableProfileAsResult(DisableProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1493,6 +2035,33 @@ catch (ApiException<DisableTrustAnchorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Disable.DisableTrustAnchorAsResult(new DisableTrustAnchorRequest
+{
+    TrustAnchorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustAnchorDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1511,6 +2080,8 @@ catch (ApiException<DisableTrustAnchorError> ex)
 **OnSuccess**: <code>[TrustAnchorDetailResponse](src/AmazonIam/Models/TrustAnchorDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DisableTrustAnchorError](src/AmazonIam/Errors/DisableTrustAnchorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustAnchorDetailResponse, DisableTrustAnchorError&gt;&gt; DisableTrustAnchorAsResult(DisableTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1563,6 +2134,30 @@ catch (ApiException<EnableCrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Enable.EnableCrlAsResult(new EnableCrlRequest { CrlId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrlDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1581,6 +2176,8 @@ catch (ApiException<EnableCrlError> ex)
 **OnSuccess**: <code>[CrlDetailResponse](src/AmazonIam/Models/CrlDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[EnableCrlError](src/AmazonIam/Errors/EnableCrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrlDetailResponse, EnableCrlError&gt;&gt; EnableCrlAsResult(EnableCrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1629,6 +2226,30 @@ catch (ApiException<EnableProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Enable.EnableProfileAsResult(new EnableProfileRequest { ProfileId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1647,6 +2268,8 @@ catch (ApiException<EnableProfileError> ex)
 **OnSuccess**: <code>[ProfileDetailResponse](src/AmazonIam/Models/ProfileDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[EnableProfileError](src/AmazonIam/Errors/EnableProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileDetailResponse, EnableProfileError&gt;&gt; EnableProfileAsResult(EnableProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1698,6 +2321,33 @@ catch (ApiException<EnableTrustAnchorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Enable.EnableTrustAnchorAsResult(new EnableTrustAnchorRequest
+{
+    TrustAnchorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustAnchorDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1716,6 +2366,8 @@ catch (ApiException<EnableTrustAnchorError> ex)
 **OnSuccess**: <code>[TrustAnchorDetailResponse](src/AmazonIam/Models/TrustAnchorDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[EnableTrustAnchorError](src/AmazonIam/Errors/EnableTrustAnchorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustAnchorDetailResponse, EnableTrustAnchorError&gt;&gt; EnableTrustAnchorAsResult(EnableTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1774,6 +2426,29 @@ catch (ApiException<AttachGroupPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupPolicy.AttachGroupPolicyAsResult(new AttachGroupPolicyOperationRequest
+{
+    Body = new ActionAttachGroupPolicyRequest { GroupName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1792,6 +2467,8 @@ catch (ApiException<AttachGroupPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AttachGroupPolicyError](src/AmazonIam/Errors/AttachGroupPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachGroupPolicyError&gt;&gt; AttachGroupPolicyAsResult(AttachGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1846,6 +2523,29 @@ catch (ApiException<DeleteGroupPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupPolicy.DeleteGroupPolicyAsResult(new DeleteGroupPolicyOperationRequest
+{
+    Body = new ActionDeleteGroupPolicyRequest { GroupName = "some example string", PolicyName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1864,6 +2564,8 @@ catch (ApiException<DeleteGroupPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteGroupPolicyError](src/AmazonIam/Errors/DeleteGroupPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteGroupPolicyError&gt;&gt; DeleteGroupPolicyAsResult(DeleteGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1918,6 +2620,29 @@ catch (ApiException<DetachGroupPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupPolicy.DetachGroupPolicyAsResult(new DetachGroupPolicyOperationRequest
+{
+    Body = new ActionDetachGroupPolicyRequest { GroupName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1936,6 +2661,8 @@ catch (ApiException<DetachGroupPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DetachGroupPolicyError](src/AmazonIam/Errors/DetachGroupPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachGroupPolicyError&gt;&gt; DetachGroupPolicyAsResult(DetachGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1990,6 +2717,29 @@ catch (ApiException<GetGroupPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupPolicy.GetGroupPolicyAsResult(new GetGroupPolicyOperationRequest
+{
+    Body = new ActionGetGroupPolicyRequest { GroupName = "some example string", PolicyName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2008,6 +2758,8 @@ catch (ApiException<GetGroupPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetGroupPolicyError](src/AmazonIam/Errors/GetGroupPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetGroupPolicyError&gt;&gt; GetGroupPolicyAsResult(GetGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2058,6 +2810,29 @@ catch (ApiException<ListGroupPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupPolicy.ListGroupPoliciesAsResult(new ListGroupPoliciesOperationRequest
+{
+    Body = new ActionListGroupPoliciesRequest { GroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2076,6 +2851,8 @@ catch (ApiException<ListGroupPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListGroupPoliciesError](src/AmazonIam/Errors/ListGroupPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListGroupPoliciesError&gt;&gt; ListGroupPoliciesAsResult(ListGroupPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2131,6 +2908,34 @@ catch (ApiException<PutGroupPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupPolicy.PutGroupPolicyAsResult(new PutGroupPolicyOperationRequest
+{
+    Body = new ActionPutGroupPolicyRequest
+    {
+        GroupName = "some example string",
+        PolicyName = "some example string",
+        PolicyDocument = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2149,6 +2954,8 @@ catch (ApiException<PutGroupPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[PutGroupPolicyError](src/AmazonIam/Errors/PutGroupPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutGroupPolicyError&gt;&gt; PutGroupPolicyAsResult(PutGroupPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2203,6 +3010,29 @@ catch (ApiException<AddUserToGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.AddUserToGroupAsResult(new AddUserToGroupOperationRequest
+{
+    Body = new ActionAddUserToGroupRequest { GroupName = "some example string", UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2221,6 +3051,8 @@ catch (ApiException<AddUserToGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AddUserToGroupError](src/AmazonIam/Errors/AddUserToGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddUserToGroupError&gt;&gt; AddUserToGroupAsResult(AddUserToGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2271,6 +3103,29 @@ catch (ApiException<CreateGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.CreateGroupAsResult(new CreateGroupOperationRequest
+{
+    Body = new ActionCreateGroupRequest { GroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2289,6 +3144,8 @@ catch (ApiException<CreateGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateGroupError](src/AmazonIam/Errors/CreateGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateGroupError&gt;&gt; CreateGroupAsResult(CreateGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2339,6 +3196,29 @@ catch (ApiException<DeleteGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.DeleteGroupAsResult(new DeleteGroupOperationRequest
+{
+    Body = new ActionDeleteGroupRequest { GroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2357,6 +3237,8 @@ catch (ApiException<DeleteGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteGroupError](src/AmazonIam/Errors/DeleteGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteGroupError&gt;&gt; DeleteGroupAsResult(DeleteGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2407,6 +3289,29 @@ catch (ApiException<GetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.GetGroupAsResult(new GetGroupOperationRequest
+{
+    Body = new ActionGetGroupRequest { GroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2425,6 +3330,8 @@ catch (ApiException<GetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetGroupError](src/AmazonIam/Errors/GetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetGroupError&gt;&gt; GetGroupAsResult(GetGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2472,6 +3379,29 @@ catch (ApiException<ListGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.ListGroupsAsResult(new ListGroupsOperationRequest
+{
+    Body = new ActionListGroupsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2490,6 +3420,8 @@ catch (ApiException<ListGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListGroupsError](src/AmazonIam/Errors/ListGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListGroupsError&gt;&gt; ListGroupsAsResult(ListGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2540,6 +3472,29 @@ catch (ApiException<ListGroupsForUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.ListGroupsForUserAsResult(new ListGroupsForUserOperationRequest
+{
+    Body = new ActionListGroupsForUserRequest { UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2558,6 +3513,8 @@ catch (ApiException<ListGroupsForUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListGroupsForUserError](src/AmazonIam/Errors/ListGroupsForUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListGroupsForUserError&gt;&gt; ListGroupsForUserAsResult(ListGroupsForUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2612,6 +3569,29 @@ catch (ApiException<RemoveUserFromGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.RemoveUserFromGroupAsResult(new RemoveUserFromGroupOperationRequest
+{
+    Body = new ActionRemoveUserFromGroupRequest { GroupName = "some example string", UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2630,6 +3610,8 @@ catch (ApiException<RemoveUserFromGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RemoveUserFromGroupError](src/AmazonIam/Errors/RemoveUserFromGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveUserFromGroupError&gt;&gt; RemoveUserFromGroupAsResult(RemoveUserFromGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2680,6 +3662,29 @@ catch (ApiException<UpdateGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.UpdateGroupAsResult(new UpdateGroupOperationRequest
+{
+    Body = new ActionUpdateGroupRequest { GroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2698,6 +3703,8 @@ catch (ApiException<UpdateGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateGroupError](src/AmazonIam/Errors/UpdateGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateGroupError&gt;&gt; UpdateGroupAsResult(UpdateGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2752,6 +3759,29 @@ catch (ApiException<CreateInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.CreateInstanceProfileAsResult(new CreateInstanceProfileOperationRequest
+{
+    Body = new ActionCreateInstanceProfileRequest { InstanceProfileName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2770,6 +3800,8 @@ catch (ApiException<CreateInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateInstanceProfileError](src/AmazonIam/Errors/CreateInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateInstanceProfileError&gt;&gt; CreateInstanceProfileAsResult(CreateInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2820,6 +3852,29 @@ catch (ApiException<DeleteInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.DeleteInstanceProfileAsResult(new DeleteInstanceProfileOperationRequest
+{
+    Body = new ActionDeleteInstanceProfileRequest { InstanceProfileName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2838,6 +3893,8 @@ catch (ApiException<DeleteInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteInstanceProfileError](src/AmazonIam/Errors/DeleteInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteInstanceProfileError&gt;&gt; DeleteInstanceProfileAsResult(DeleteInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2888,6 +3945,29 @@ catch (ApiException<GetInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.GetInstanceProfileAsResult(new GetInstanceProfileOperationRequest
+{
+    Body = new ActionGetInstanceProfileRequest { InstanceProfileName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2906,6 +3986,8 @@ catch (ApiException<GetInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetInstanceProfileError](src/AmazonIam/Errors/GetInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetInstanceProfileError&gt;&gt; GetInstanceProfileAsResult(GetInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2956,6 +4038,29 @@ catch (ApiException<ListInstanceProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.ListInstanceProfilesAsResult(new ListInstanceProfilesOperationRequest
+{
+    Body = new ActionListInstanceProfilesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2974,6 +4079,8 @@ catch (ApiException<ListInstanceProfilesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListInstanceProfilesError](src/AmazonIam/Errors/ListInstanceProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListInstanceProfilesError&gt;&gt; ListInstanceProfilesAsResult(ListInstanceProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3024,6 +4131,30 @@ catch (ApiException<ListInstanceProfilesForRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.ListInstanceProfilesForRoleAsResult(
+    new ListInstanceProfilesForRoleOperationRequest
+    {
+        Body = new ActionListInstanceProfilesForRoleRequest { RoleName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3042,6 +4173,8 @@ catch (ApiException<ListInstanceProfilesForRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListInstanceProfilesForRoleError](src/AmazonIam/Errors/ListInstanceProfilesForRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListInstanceProfilesForRoleError&gt;&gt; ListInstanceProfilesForRoleAsResult(ListInstanceProfilesForRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3096,6 +4229,33 @@ catch (ApiException<TagInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.TagInstanceProfileAsResult(new TagInstanceProfileOperationRequest
+{
+    Body = new ActionTagInstanceProfileRequest
+    {
+        InstanceProfileName = "some example string",
+        Tags = [new Tag { Key = "some example string", Value = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3114,6 +4274,8 @@ catch (ApiException<TagInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagInstanceProfileError](src/AmazonIam/Errors/TagInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagInstanceProfileError&gt;&gt; TagInstanceProfileAsResult(TagInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3168,6 +4330,33 @@ catch (ApiException<UntagInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.UntagInstanceProfileAsResult(new UntagInstanceProfileOperationRequest
+{
+    Body = new ActionUntagInstanceProfileRequest
+    {
+        InstanceProfileName = "some example string",
+        TagKeys = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3186,6 +4375,8 @@ catch (ApiException<UntagInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagInstanceProfileError](src/AmazonIam/Errors/UntagInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagInstanceProfileError&gt;&gt; UntagInstanceProfileAsResult(UntagInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3240,6 +4431,29 @@ catch (ApiException<CreateLoginProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoginProfileApi.CreateLoginProfileAsResult(new CreateLoginProfileOperationRequest
+{
+    Body = new ActionCreateLoginProfileRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3258,6 +4472,8 @@ catch (ApiException<CreateLoginProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateLoginProfileError](src/AmazonIam/Errors/CreateLoginProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLoginProfileError&gt;&gt; CreateLoginProfileAsResult(CreateLoginProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3308,6 +4524,29 @@ catch (ApiException<DeleteLoginProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoginProfileApi.DeleteLoginProfileAsResult(new DeleteLoginProfileOperationRequest
+{
+    Body = new ActionDeleteLoginProfileRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3326,6 +4565,8 @@ catch (ApiException<DeleteLoginProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteLoginProfileError](src/AmazonIam/Errors/DeleteLoginProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLoginProfileError&gt;&gt; DeleteLoginProfileAsResult(DeleteLoginProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3376,6 +4617,29 @@ catch (ApiException<GetLoginProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoginProfileApi.GetLoginProfileAsResult(new GetLoginProfileOperationRequest
+{
+    Body = new ActionGetLoginProfileRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3394,6 +4658,8 @@ catch (ApiException<GetLoginProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetLoginProfileError](src/AmazonIam/Errors/GetLoginProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetLoginProfileError&gt;&gt; GetLoginProfileAsResult(GetLoginProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3444,6 +4710,29 @@ catch (ApiException<UpdateLoginProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoginProfileApi.UpdateLoginProfileAsResult(new UpdateLoginProfileOperationRequest
+{
+    Body = new ActionUpdateLoginProfileRequest { UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3462,6 +4751,8 @@ catch (ApiException<UpdateLoginProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateLoginProfileError](src/AmazonIam/Errors/UpdateLoginProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateLoginProfileError&gt;&gt; UpdateLoginProfileAsResult(UpdateLoginProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3522,6 +4813,35 @@ catch (ApiException<EnableMfaDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MfaDeviceApi.EnableMfaDeviceAsResult(new EnableMfaDeviceOperationRequest
+{
+    Body = new ActionEnableMfaDeviceRequest
+    {
+        UserName = "some example string",
+        SerialNumber = "some example string",
+        AuthenticationCode1 = "some example string",
+        AuthenticationCode2 = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3540,6 +4860,8 @@ catch (ApiException<EnableMfaDeviceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[EnableMfaDeviceError](src/AmazonIam/Errors/EnableMfaDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EnableMfaDeviceError&gt;&gt; EnableMfaDeviceAsResult(EnableMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3590,6 +4912,29 @@ catch (ApiException<GetMfaDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MfaDeviceApi.GetMfaDeviceAsResult(new GetMfaDeviceOperationRequest
+{
+    Body = new ActionGetMfaDeviceRequest { SerialNumber = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3608,6 +4953,8 @@ catch (ApiException<GetMfaDeviceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetMfaDeviceError](src/AmazonIam/Errors/GetMfaDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMfaDeviceError&gt;&gt; GetMfaDeviceAsResult(GetMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3658,6 +5005,29 @@ catch (ApiException<ListMfaDevicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MfaDeviceApi.ListMfaDevicesAsResult(new ListMfaDevicesOperationRequest
+{
+    Body = new ActionListMfaDevicesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3676,6 +5046,8 @@ catch (ApiException<ListMfaDevicesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListMfaDevicesError](src/AmazonIam/Errors/ListMfaDevicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListMfaDevicesError&gt;&gt; ListMfaDevicesAsResult(ListMfaDevicesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3730,6 +5102,33 @@ catch (ApiException<TagMfaDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MfaDeviceApi.TagMfaDeviceAsResult(new TagMfaDeviceOperationRequest
+{
+    Body = new ActionTagMfaDeviceRequest
+    {
+        SerialNumber = "some example string",
+        Tags = [new Tag { Key = "some example string", Value = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3748,6 +5147,8 @@ catch (ApiException<TagMfaDeviceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagMfaDeviceError](src/AmazonIam/Errors/TagMfaDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagMfaDeviceError&gt;&gt; TagMfaDeviceAsResult(TagMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3802,6 +5203,29 @@ catch (ApiException<UntagMfaDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MfaDeviceApi.UntagMfaDeviceAsResult(new UntagMfaDeviceOperationRequest
+{
+    Body = new ActionUntagMfaDeviceRequest { SerialNumber = "some example string", TagKeys = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3820,6 +5244,8 @@ catch (ApiException<UntagMfaDeviceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagMfaDeviceError](src/AmazonIam/Errors/UntagMfaDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagMfaDeviceError&gt;&gt; UntagMfaDeviceAsResult(UntagMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3874,6 +5300,30 @@ catch (ApiException<CreateOpenIdConnectProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenIdConnectProvider.CreateOpenIdConnectProviderAsResult(
+    new CreateOpenIdConnectProviderOperationRequest
+    {
+        Body = new ActionCreateOpenIdConnectProviderRequest { Url = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3892,6 +5342,8 @@ catch (ApiException<CreateOpenIdConnectProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateOpenIdConnectProviderError](src/AmazonIam/Errors/CreateOpenIdConnectProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateOpenIdConnectProviderError&gt;&gt; CreateOpenIdConnectProviderAsResult(CreateOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3942,6 +5394,30 @@ catch (ApiException<DeleteOpenIdConnectProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenIdConnectProvider.DeleteOpenIdConnectProviderAsResult(
+    new DeleteOpenIdConnectProviderOperationRequest
+    {
+        Body = new ActionDeleteOpenIdConnectProviderRequest { OpenIdConnectProviderArn = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3960,6 +5436,8 @@ catch (ApiException<DeleteOpenIdConnectProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteOpenIdConnectProviderError](src/AmazonIam/Errors/DeleteOpenIdConnectProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteOpenIdConnectProviderError&gt;&gt; DeleteOpenIdConnectProviderAsResult(DeleteOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4010,6 +5488,30 @@ catch (ApiException<GetOpenIdConnectProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenIdConnectProvider.GetOpenIdConnectProviderAsResult(
+    new GetOpenIdConnectProviderOperationRequest
+    {
+        Body = new ActionGetOpenIdConnectProviderRequest { OpenIdConnectProviderArn = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4028,6 +5530,8 @@ catch (ApiException<GetOpenIdConnectProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetOpenIdConnectProviderError](src/AmazonIam/Errors/GetOpenIdConnectProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetOpenIdConnectProviderError&gt;&gt; GetOpenIdConnectProviderAsResult(GetOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4078,6 +5582,29 @@ catch (ApiException<ListOpenIdConnectProvidersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenIdConnectProvider.ListOpenIdConnectProvidersAsResult(new ListOpenIdConnectProvidersRequest
+{
+    Body = new ActionListOpenIdConnectProvidersRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4096,6 +5623,8 @@ catch (ApiException<ListOpenIdConnectProvidersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListOpenIdConnectProvidersError](src/AmazonIam/Errors/ListOpenIdConnectProvidersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListOpenIdConnectProvidersError&gt;&gt; ListOpenIdConnectProvidersAsResult(ListOpenIdConnectProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4150,6 +5679,34 @@ catch (ApiException<TagOpenIdConnectProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenIdConnectProvider.TagOpenIdConnectProviderAsResult(
+    new TagOpenIdConnectProviderOperationRequest
+    {
+        Body = new ActionTagOpenIdConnectProviderRequest
+        {
+            OpenIdConnectProviderArn = "some example string",
+            Tags = [new Tag { Key = "some example string", Value = "some example string" }],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4168,6 +5725,8 @@ catch (ApiException<TagOpenIdConnectProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagOpenIdConnectProviderError](src/AmazonIam/Errors/TagOpenIdConnectProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagOpenIdConnectProviderError&gt;&gt; TagOpenIdConnectProviderAsResult(TagOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4222,6 +5781,34 @@ catch (ApiException<UntagOpenIdConnectProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenIdConnectProvider.UntagOpenIdConnectProviderAsResult(
+    new UntagOpenIdConnectProviderOperationRequest
+    {
+        Body = new ActionUntagOpenIdConnectProviderRequest
+        {
+            OpenIdConnectProviderArn = "some example string",
+            TagKeys = ["some example string"],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4240,6 +5827,8 @@ catch (ApiException<UntagOpenIdConnectProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagOpenIdConnectProviderError](src/AmazonIam/Errors/UntagOpenIdConnectProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagOpenIdConnectProviderError&gt;&gt; UntagOpenIdConnectProviderAsResult(UntagOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4294,6 +5883,29 @@ catch (ApiException<AcquireRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AcquireRoleAsResult(new AcquireRoleOperationRequest
+{
+    Body = new ActionAcquireRoleRequest { TemplateArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4312,6 +5924,8 @@ catch (ApiException<AcquireRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AcquireRoleError](src/AmazonIam/Errors/AcquireRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AcquireRoleError&gt;&gt; AcquireRoleAsResult(AcquireRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4366,6 +5980,34 @@ catch (ApiException<AddClientIdToOpenIdConnectProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AddClientIdToOpenIdConnectProviderAsResult(
+    new AddClientIdToOpenIdConnectProviderOperationRequest
+    {
+        Body = new ActionAddClientIdToOpenIdConnectProviderRequest
+        {
+            OpenIdConnectProviderArn = "some example string",
+            ClientId = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4384,6 +6026,8 @@ catch (ApiException<AddClientIdToOpenIdConnectProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AddClientIdToOpenIdConnectProviderError](src/AmazonIam/Errors/AddClientIdToOpenIdConnectProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddClientIdToOpenIdConnectProviderError&gt;&gt; AddClientIdToOpenIdConnectProviderAsResult(AddClientIdToOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4434,6 +6078,29 @@ catch (ApiException<AssumeRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssumeRoleAsResult(new AssumeRoleOperationRequest
+{
+    Body = new ActionAssumeRoleRequest { RoleArn = "some example string", RoleSessionName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4452,6 +6119,8 @@ catch (ApiException<AssumeRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AssumeRoleError](src/AmazonIam/Errors/AssumeRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssumeRoleError&gt;&gt; AssumeRoleAsResult(AssumeRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4507,6 +6176,34 @@ catch (ApiException<AssumeRoleWithSamlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssumeRoleWithSamlAsResult(new AssumeRoleWithSamlOperationRequest
+{
+    Body = new ActionAssumeRoleWithSamlRequest
+    {
+        RoleArn = "some example string",
+        PrincipalArn = "some example string",
+        SamlAssertion = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4525,6 +6222,8 @@ catch (ApiException<AssumeRoleWithSamlError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AssumeRoleWithSamlError](src/AmazonIam/Errors/AssumeRoleWithSamlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssumeRoleWithSamlError&gt;&gt; AssumeRoleWithSamlAsResult(AssumeRoleWithSamlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4580,6 +6279,34 @@ catch (ApiException<AssumeRoleWithWebIdentityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssumeRoleWithWebIdentityAsResult(new AssumeRoleWithWebIdentityOperationRequest
+{
+    Body = new ActionAssumeRoleWithWebIdentityRequest
+    {
+        RoleArn = "some example string",
+        RoleSessionName = "some example string",
+        WebIdentityToken = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4598,6 +6325,8 @@ catch (ApiException<AssumeRoleWithWebIdentityError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AssumeRoleWithWebIdentityError](src/AmazonIam/Errors/AssumeRoleWithWebIdentityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssumeRoleWithWebIdentityError&gt;&gt; AssumeRoleWithWebIdentityAsResult(AssumeRoleWithWebIdentityOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4652,6 +6381,33 @@ catch (ApiException<AssumeRootError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssumeRootAsResult(new AssumeRootOperationRequest
+{
+    Body = new ActionAssumeRootRequest
+    {
+        TargetPrincipal = "some example string",
+        TaskPolicyArn = new PolicyDescriptorType(),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4670,6 +6426,8 @@ catch (ApiException<AssumeRootError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AssumeRootError](src/AmazonIam/Errors/AssumeRootError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssumeRootError&gt;&gt; AssumeRootAsResult(AssumeRootOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4724,6 +6482,29 @@ catch (ApiException<ChangePasswordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ChangePasswordAsResult(new ChangePasswordOperationRequest
+{
+    Body = new ActionChangePasswordRequest { OldPassword = "some example string", NewPassword = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4742,6 +6523,8 @@ catch (ApiException<ChangePasswordError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ChangePasswordError](src/AmazonIam/Errors/ChangePasswordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ChangePasswordError&gt;&gt; ChangePasswordAsResult(ChangePasswordOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4792,6 +6575,29 @@ catch (ApiException<CreateAccountAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateAccountAliasAsResult(new CreateAccountAliasOperationRequest
+{
+    Body = new ActionCreateAccountAliasRequest { AccountAlias = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4810,6 +6616,8 @@ catch (ApiException<CreateAccountAliasError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateAccountAliasError](src/AmazonIam/Errors/CreateAccountAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateAccountAliasError&gt;&gt; CreateAccountAliasAsResult(CreateAccountAliasOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4858,6 +6666,30 @@ catch (ApiException<CreateProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateProfileAsResult(new CreateProfileRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4876,6 +6708,8 @@ catch (ApiException<CreateProfileError> ex)
 **OnSuccess**: <code>[ProfileDetailResponse](src/AmazonIam/Models/ProfileDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateProfileError](src/AmazonIam/Errors/CreateProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileDetailResponse, CreateProfileError&gt;&gt; CreateProfileAsResult(CreateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4926,6 +6760,29 @@ catch (ApiException<CreateServiceLinkedRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateServiceLinkedRoleAsResult(new CreateServiceLinkedRoleOperationRequest
+{
+    Body = new ActionCreateServiceLinkedRoleRequest { AwsServiceName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4944,6 +6801,8 @@ catch (ApiException<CreateServiceLinkedRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateServiceLinkedRoleError](src/AmazonIam/Errors/CreateServiceLinkedRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateServiceLinkedRoleError&gt;&gt; CreateServiceLinkedRoleAsResult(CreateServiceLinkedRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4992,6 +6851,30 @@ catch (ApiException<CreateTrustAnchorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateTrustAnchorAsResult(new CreateTrustAnchorRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustAnchorDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5010,6 +6893,8 @@ catch (ApiException<CreateTrustAnchorError> ex)
 **OnSuccess**: <code>[TrustAnchorDetailResponse](src/AmazonIam/Models/TrustAnchorDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateTrustAnchorError](src/AmazonIam/Errors/CreateTrustAnchorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustAnchorDetailResponse, CreateTrustAnchorError&gt;&gt; CreateTrustAnchorAsResult(CreateTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5060,6 +6945,29 @@ catch (ApiException<DeactivateMfaDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeactivateMfaDeviceAsResult(new DeactivateMfaDeviceOperationRequest
+{
+    Body = new ActionDeactivateMfaDeviceRequest { SerialNumber = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5078,6 +6986,8 @@ catch (ApiException<DeactivateMfaDeviceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeactivateMfaDeviceError](src/AmazonIam/Errors/DeactivateMfaDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeactivateMfaDeviceError&gt;&gt; DeactivateMfaDeviceAsResult(DeactivateMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5128,6 +7038,29 @@ catch (ApiException<DecodeAuthorizationMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DecodeAuthorizationMessageAsResult(new DecodeAuthorizationMessageOperationRequest
+{
+    Body = new ActionDecodeAuthorizationMessageRequest { EncodedMessage = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5146,6 +7079,8 @@ catch (ApiException<DecodeAuthorizationMessageError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DecodeAuthorizationMessageError](src/AmazonIam/Errors/DecodeAuthorizationMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DecodeAuthorizationMessageError&gt;&gt; DecodeAuthorizationMessageAsResult(DecodeAuthorizationMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5196,6 +7131,29 @@ catch (ApiException<DeleteAccountAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteAccountAliasAsResult(new DeleteAccountAliasOperationRequest
+{
+    Body = new ActionDeleteAccountAliasRequest { AccountAlias = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5214,6 +7172,8 @@ catch (ApiException<DeleteAccountAliasError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteAccountAliasError](src/AmazonIam/Errors/DeleteAccountAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccountAliasError&gt;&gt; DeleteAccountAliasAsResult(DeleteAccountAliasOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5266,6 +7226,34 @@ catch (ApiException<DeleteAttributeMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteAttributeMappingAsResult(new DeleteAttributeMappingRequest
+{
+    ProfileId = "some example string",
+    CertificateField = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAttributeMappingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5284,6 +7272,8 @@ catch (ApiException<DeleteAttributeMappingError> ex)
 **OnSuccess**: <code>[DeleteAttributeMappingResponse](src/AmazonIam/Models/DeleteAttributeMappingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteAttributeMappingError](src/AmazonIam/Errors/DeleteAttributeMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAttributeMappingResponse, DeleteAttributeMappingError&gt;&gt; DeleteAttributeMappingAsResult(DeleteAttributeMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5334,6 +7324,30 @@ catch (ApiException<DeleteRolePermissionsBoundaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteRolePermissionsBoundaryAsResult(
+    new DeleteRolePermissionsBoundaryOperationRequest
+    {
+        Body = new ActionDeleteRolePermissionsBoundaryRequest { RoleName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5352,6 +7366,8 @@ catch (ApiException<DeleteRolePermissionsBoundaryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteRolePermissionsBoundaryError](src/AmazonIam/Errors/DeleteRolePermissionsBoundaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteRolePermissionsBoundaryError&gt;&gt; DeleteRolePermissionsBoundaryAsResult(DeleteRolePermissionsBoundaryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5402,6 +7418,29 @@ catch (ApiException<DeleteServiceLinkedRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteServiceLinkedRoleAsResult(new DeleteServiceLinkedRoleOperationRequest
+{
+    Body = new ActionDeleteServiceLinkedRoleRequest { RoleName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5420,6 +7459,8 @@ catch (ApiException<DeleteServiceLinkedRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteServiceLinkedRoleError](src/AmazonIam/Errors/DeleteServiceLinkedRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteServiceLinkedRoleError&gt;&gt; DeleteServiceLinkedRoleAsResult(DeleteServiceLinkedRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5470,6 +7511,30 @@ catch (ApiException<DeleteUserPermissionsBoundaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteUserPermissionsBoundaryAsResult(
+    new DeleteUserPermissionsBoundaryOperationRequest
+    {
+        Body = new ActionDeleteUserPermissionsBoundaryRequest { UserName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5488,6 +7553,8 @@ catch (ApiException<DeleteUserPermissionsBoundaryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteUserPermissionsBoundaryError](src/AmazonIam/Errors/DeleteUserPermissionsBoundaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteUserPermissionsBoundaryError&gt;&gt; DeleteUserPermissionsBoundaryAsResult(DeleteUserPermissionsBoundaryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5539,6 +7606,30 @@ catch (ApiException<DisableOrganizationsRootCredentialsManagementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisableOrganizationsRootCredentialsManagementAsResult(
+    new DisableOrganizationsRootCredentialsManagementRequest
+    {
+        Body = new ActionDisableOrganizationsRootCredentialsManagementRequest(),
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5557,6 +7648,8 @@ catch (ApiException<DisableOrganizationsRootCredentialsManagementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DisableOrganizationsRootCredentialsManagementError](src/AmazonIam/Errors/DisableOrganizationsRootCredentialsManagementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisableOrganizationsRootCredentialsManagementError&gt;&gt; DisableOrganizationsRootCredentialsManagementAsResult(DisableOrganizationsRootCredentialsManagementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5607,6 +7700,27 @@ catch (ApiException<DisableOrganizationsRootSessionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisableOrganizationsRootSessionsAsResult(
+    new DisableOrganizationsRootSessionsRequest { Body = new ActionDisableOrganizationsRootSessionsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5625,6 +7739,8 @@ catch (ApiException<DisableOrganizationsRootSessionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DisableOrganizationsRootSessionsError](src/AmazonIam/Errors/DisableOrganizationsRootSessionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisableOrganizationsRootSessionsError&gt;&gt; DisableOrganizationsRootSessionsAsResult(DisableOrganizationsRootSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5675,6 +7791,27 @@ catch (ApiException<DisableOutboundWebIdentityFederationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisableOutboundWebIdentityFederationAsResult(
+    new DisableOutboundWebIdentityFederationRequest { Body = new ActionDisableOutboundWebIdentityFederationRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5693,6 +7830,8 @@ catch (ApiException<DisableOutboundWebIdentityFederationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DisableOutboundWebIdentityFederationError](src/AmazonIam/Errors/DisableOutboundWebIdentityFederationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisableOutboundWebIdentityFederationError&gt;&gt; DisableOutboundWebIdentityFederationAsResult(DisableOutboundWebIdentityFederationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5744,6 +7883,30 @@ catch (ApiException<EnableOrganizationsRootCredentialsManagementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.EnableOrganizationsRootCredentialsManagementAsResult(
+    new EnableOrganizationsRootCredentialsManagementRequest
+    {
+        Body = new ActionEnableOrganizationsRootCredentialsManagementRequest(),
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5762,6 +7925,8 @@ catch (ApiException<EnableOrganizationsRootCredentialsManagementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[EnableOrganizationsRootCredentialsManagementError](src/AmazonIam/Errors/EnableOrganizationsRootCredentialsManagementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EnableOrganizationsRootCredentialsManagementError&gt;&gt; EnableOrganizationsRootCredentialsManagementAsResult(EnableOrganizationsRootCredentialsManagementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5812,6 +7977,29 @@ catch (ApiException<EnableOrganizationsRootSessionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.EnableOrganizationsRootSessionsAsResult(new EnableOrganizationsRootSessionsRequest
+{
+    Body = new ActionEnableOrganizationsRootSessionsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5830,6 +8018,8 @@ catch (ApiException<EnableOrganizationsRootSessionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[EnableOrganizationsRootSessionsError](src/AmazonIam/Errors/EnableOrganizationsRootSessionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EnableOrganizationsRootSessionsError&gt;&gt; EnableOrganizationsRootSessionsAsResult(EnableOrganizationsRootSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5880,6 +8070,27 @@ catch (ApiException<EnableOutboundWebIdentityFederationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.EnableOutboundWebIdentityFederationAsResult(
+    new EnableOutboundWebIdentityFederationRequest { Body = new ActionEnableOutboundWebIdentityFederationRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5898,6 +8109,8 @@ catch (ApiException<EnableOutboundWebIdentityFederationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[EnableOutboundWebIdentityFederationError](src/AmazonIam/Errors/EnableOutboundWebIdentityFederationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EnableOutboundWebIdentityFederationError&gt;&gt; EnableOutboundWebIdentityFederationAsResult(EnableOutboundWebIdentityFederationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5948,6 +8161,29 @@ catch (ApiException<GenerateCredentialReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GenerateCredentialReportAsResult(new GenerateCredentialReportRequest
+{
+    Body = new ActionGenerateCredentialReportRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5966,6 +8202,8 @@ catch (ApiException<GenerateCredentialReportError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GenerateCredentialReportError](src/AmazonIam/Errors/GenerateCredentialReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GenerateCredentialReportError&gt;&gt; GenerateCredentialReportAsResult(GenerateCredentialReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6016,6 +8254,30 @@ catch (ApiException<GenerateOrganizationsAccessReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GenerateOrganizationsAccessReportAsResult(
+    new GenerateOrganizationsAccessReportOperationRequest
+    {
+        Body = new ActionGenerateOrganizationsAccessReportRequest { EntityPath = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6034,6 +8296,8 @@ catch (ApiException<GenerateOrganizationsAccessReportError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GenerateOrganizationsAccessReportError](src/AmazonIam/Errors/GenerateOrganizationsAccessReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GenerateOrganizationsAccessReportError&gt;&gt; GenerateOrganizationsAccessReportAsResult(GenerateOrganizationsAccessReportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6081,6 +8345,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAccessKeyInfoAsResult(new GetAccessKeyInfoOperationRequest
+{
+    Body = new ActionGetAccessKeyInfoRequest { AccessKeyId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6099,6 +8383,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIam/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; GetAccessKeyInfoAsResult(GetAccessKeyInfoOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6146,6 +8432,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAccessKeyLastUsedAsResult(new GetAccessKeyLastUsedOperationRequest
+{
+    Body = new ActionGetAccessKeyLastUsedRequest { AccessKeyId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6164,6 +8470,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIam/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; GetAccessKeyLastUsedAsResult(GetAccessKeyLastUsedOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6214,6 +8522,27 @@ catch (ApiException<GetAccountAuthorizationDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAccountAuthorizationDetailsAsResult(
+    new GetAccountAuthorizationDetailsOperationRequest { Body = new ActionGetAccountAuthorizationDetailsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6232,6 +8561,8 @@ catch (ApiException<GetAccountAuthorizationDetailsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetAccountAuthorizationDetailsError](src/AmazonIam/Errors/GetAccountAuthorizationDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAccountAuthorizationDetailsError&gt;&gt; GetAccountAuthorizationDetailsAsResult(GetAccountAuthorizationDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6282,6 +8613,29 @@ catch (ApiException<GetAccountPropertiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAccountPropertiesAsResult(new GetAccountPropertiesRequest
+{
+    Body = new ActionGetAccountPropertiesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6300,6 +8654,8 @@ catch (ApiException<GetAccountPropertiesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetAccountPropertiesError](src/AmazonIam/Errors/GetAccountPropertiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAccountPropertiesError&gt;&gt; GetAccountPropertiesAsResult(GetAccountPropertiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6350,6 +8706,29 @@ catch (ApiException<GetAccountSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAccountSummaryAsResult(new GetAccountSummaryRequest
+{
+    Body = new ActionGetAccountSummaryRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6368,6 +8747,8 @@ catch (ApiException<GetAccountSummaryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetAccountSummaryError](src/AmazonIam/Errors/GetAccountSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAccountSummaryError&gt;&gt; GetAccountSummaryAsResult(GetAccountSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6415,6 +8796,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCallerIdentityAsResult(new GetCallerIdentityRequest
+{
+    Body = new ActionGetCallerIdentityRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6433,6 +8834,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIam/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; GetCallerIdentityAsResult(GetCallerIdentityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6483,6 +8886,30 @@ catch (ApiException<GetContextKeysForCustomPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetContextKeysForCustomPolicyAsResult(
+    new GetContextKeysForCustomPolicyOperationRequest
+    {
+        Body = new ActionGetContextKeysForCustomPolicyRequest { PolicyInputList = ["some example string"] },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6501,6 +8928,8 @@ catch (ApiException<GetContextKeysForCustomPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetContextKeysForCustomPolicyError](src/AmazonIam/Errors/GetContextKeysForCustomPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetContextKeysForCustomPolicyError&gt;&gt; GetContextKeysForCustomPolicyAsResult(GetContextKeysForCustomPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6551,6 +8980,30 @@ catch (ApiException<GetContextKeysForPrincipalPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetContextKeysForPrincipalPolicyAsResult(
+    new GetContextKeysForPrincipalPolicyOperationRequest
+    {
+        Body = new ActionGetContextKeysForPrincipalPolicyRequest { PolicySourceArn = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6569,6 +9022,8 @@ catch (ApiException<GetContextKeysForPrincipalPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetContextKeysForPrincipalPolicyError](src/AmazonIam/Errors/GetContextKeysForPrincipalPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetContextKeysForPrincipalPolicyError&gt;&gt; GetContextKeysForPrincipalPolicyAsResult(GetContextKeysForPrincipalPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6619,6 +9074,29 @@ catch (ApiException<GetCredentialReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCredentialReportAsResult(new GetCredentialReportRequest
+{
+    Body = new ActionGetCredentialReportRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6637,6 +9115,8 @@ catch (ApiException<GetCredentialReportError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetCredentialReportError](src/AmazonIam/Errors/GetCredentialReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCredentialReportError&gt;&gt; GetCredentialReportAsResult(GetCredentialReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6687,6 +9167,29 @@ catch (ApiException<GetDelegatedAccessTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetDelegatedAccessTokenAsResult(new GetDelegatedAccessTokenOperationRequest
+{
+    Body = new ActionGetDelegatedAccessTokenRequest { TradeInToken = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6705,6 +9208,8 @@ catch (ApiException<GetDelegatedAccessTokenError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetDelegatedAccessTokenError](src/AmazonIam/Errors/GetDelegatedAccessTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDelegatedAccessTokenError&gt;&gt; GetDelegatedAccessTokenAsResult(GetDelegatedAccessTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6755,6 +9260,29 @@ catch (ApiException<GetFederationTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetFederationTokenAsResult(new GetFederationTokenOperationRequest
+{
+    Body = new ActionGetFederationTokenRequest { Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6773,6 +9301,8 @@ catch (ApiException<GetFederationTokenError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetFederationTokenError](src/AmazonIam/Errors/GetFederationTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetFederationTokenError&gt;&gt; GetFederationTokenAsResult(GetFederationTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6823,6 +9353,29 @@ catch (ApiException<GetHumanReadableSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetHumanReadableSummaryAsResult(new GetHumanReadableSummaryOperationRequest
+{
+    Body = new ActionGetHumanReadableSummaryRequest { EntityArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6841,6 +9394,8 @@ catch (ApiException<GetHumanReadableSummaryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetHumanReadableSummaryError](src/AmazonIam/Errors/GetHumanReadableSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetHumanReadableSummaryError&gt;&gt; GetHumanReadableSummaryAsResult(GetHumanReadableSummaryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6891,6 +9446,30 @@ catch (ApiException<GetOrganizationsAccessReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetOrganizationsAccessReportAsResult(
+    new GetOrganizationsAccessReportOperationRequest
+    {
+        Body = new ActionGetOrganizationsAccessReportRequest { JobId = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6909,6 +9488,8 @@ catch (ApiException<GetOrganizationsAccessReportError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetOrganizationsAccessReportError](src/AmazonIam/Errors/GetOrganizationsAccessReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetOrganizationsAccessReportError&gt;&gt; GetOrganizationsAccessReportAsResult(GetOrganizationsAccessReportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6959,6 +9540,27 @@ catch (ApiException<GetOutboundWebIdentityFederationInfoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetOutboundWebIdentityFederationInfoAsResult(
+    new GetOutboundWebIdentityFederationInfoRequest { Body = new ActionGetOutboundWebIdentityFederationInfoRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6977,6 +9579,8 @@ catch (ApiException<GetOutboundWebIdentityFederationInfoError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetOutboundWebIdentityFederationInfoError](src/AmazonIam/Errors/GetOutboundWebIdentityFederationInfoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetOutboundWebIdentityFederationInfoError&gt;&gt; GetOutboundWebIdentityFederationInfoAsResult(GetOutboundWebIdentityFederationInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7027,6 +9631,29 @@ catch (ApiException<GetRoleTemplateVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetRoleTemplateVersionAsResult(new GetRoleTemplateVersionOperationRequest
+{
+    Body = new ActionGetRoleTemplateVersionRequest { TemplateArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7045,6 +9672,8 @@ catch (ApiException<GetRoleTemplateVersionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetRoleTemplateVersionError](src/AmazonIam/Errors/GetRoleTemplateVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetRoleTemplateVersionError&gt;&gt; GetRoleTemplateVersionAsResult(GetRoleTemplateVersionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7095,6 +9724,30 @@ catch (ApiException<GetServiceLinkedRoleDeletionStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetServiceLinkedRoleDeletionStatusAsResult(
+    new GetServiceLinkedRoleDeletionStatusOperationRequest
+    {
+        Body = new ActionGetServiceLinkedRoleDeletionStatusRequest { DeletionTaskId = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7113,6 +9766,8 @@ catch (ApiException<GetServiceLinkedRoleDeletionStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetServiceLinkedRoleDeletionStatusError](src/AmazonIam/Errors/GetServiceLinkedRoleDeletionStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetServiceLinkedRoleDeletionStatusError&gt;&gt; GetServiceLinkedRoleDeletionStatusAsResult(GetServiceLinkedRoleDeletionStatusOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7163,6 +9818,29 @@ catch (ApiException<GetSessionTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSessionTokenAsResult(new GetSessionTokenOperationRequest
+{
+    Body = new ActionGetSessionTokenRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7181,6 +9859,8 @@ catch (ApiException<GetSessionTokenError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetSessionTokenError](src/AmazonIam/Errors/GetSessionTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSessionTokenError&gt;&gt; GetSessionTokenAsResult(GetSessionTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7229,6 +9909,30 @@ catch (ApiException<GetSubjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSubjectAsResult(new GetSubjectRequest { SubjectId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubjectDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7247,6 +9951,8 @@ catch (ApiException<GetSubjectError> ex)
 **OnSuccess**: <code>[SubjectDetailResponse](src/AmazonIam/Models/SubjectDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetSubjectError](src/AmazonIam/Errors/GetSubjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubjectDetailResponse, GetSubjectError&gt;&gt; GetSubjectAsResult(GetSubjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7301,6 +10007,33 @@ catch (ApiException<GetWebIdentityTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetWebIdentityTokenAsResult(new GetWebIdentityTokenOperationRequest
+{
+    Body = new ActionGetWebIdentityTokenRequest
+    {
+        Audience = ["some example string"],
+        SigningAlgorithm = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7319,6 +10052,8 @@ catch (ApiException<GetWebIdentityTokenError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetWebIdentityTokenError](src/AmazonIam/Errors/GetWebIdentityTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetWebIdentityTokenError&gt;&gt; GetWebIdentityTokenAsResult(GetWebIdentityTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7367,6 +10102,30 @@ catch (ApiException<ImportCrl2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ImportCrl2AsResult(new ImportCrl2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrlDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7385,6 +10144,8 @@ catch (ApiException<ImportCrl2Error> ex)
 **OnSuccess**: <code>[CrlDetailResponse](src/AmazonIam/Models/CrlDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ImportCrl2Error](src/AmazonIam/Errors/ImportCrl2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrlDetailResponse, ImportCrl2Error&gt;&gt; ImportCrl2AsResult(ImportCrl2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7435,6 +10196,29 @@ catch (ApiException<ListAccountAliasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAccountAliasesAsResult(new ListAccountAliasesOperationRequest
+{
+    Body = new ActionListAccountAliasesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7453,6 +10237,8 @@ catch (ApiException<ListAccountAliasesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListAccountAliasesError](src/AmazonIam/Errors/ListAccountAliasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAccountAliasesError&gt;&gt; ListAccountAliasesAsResult(ListAccountAliasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7503,6 +10289,29 @@ catch (ApiException<ListAttachedGroupPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAttachedGroupPoliciesAsResult(new ListAttachedGroupPoliciesOperationRequest
+{
+    Body = new ActionListAttachedGroupPoliciesRequest { GroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7521,6 +10330,8 @@ catch (ApiException<ListAttachedGroupPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListAttachedGroupPoliciesError](src/AmazonIam/Errors/ListAttachedGroupPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAttachedGroupPoliciesError&gt;&gt; ListAttachedGroupPoliciesAsResult(ListAttachedGroupPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7571,6 +10382,29 @@ catch (ApiException<ListAttachedRolePoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAttachedRolePoliciesAsResult(new ListAttachedRolePoliciesOperationRequest
+{
+    Body = new ActionListAttachedRolePoliciesRequest { RoleName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7589,6 +10423,8 @@ catch (ApiException<ListAttachedRolePoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListAttachedRolePoliciesError](src/AmazonIam/Errors/ListAttachedRolePoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAttachedRolePoliciesError&gt;&gt; ListAttachedRolePoliciesAsResult(ListAttachedRolePoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7639,6 +10475,29 @@ catch (ApiException<ListAttachedUserPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAttachedUserPoliciesAsResult(new ListAttachedUserPoliciesOperationRequest
+{
+    Body = new ActionListAttachedUserPoliciesRequest { UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7657,6 +10516,8 @@ catch (ApiException<ListAttachedUserPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListAttachedUserPoliciesError](src/AmazonIam/Errors/ListAttachedUserPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAttachedUserPoliciesError&gt;&gt; ListAttachedUserPoliciesAsResult(ListAttachedUserPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7705,6 +10566,30 @@ catch (ApiException<ListCrls2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListCrls2AsResult(new ListCrls2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCrlsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7723,6 +10608,8 @@ catch (ApiException<ListCrls2Error> ex)
 **OnSuccess**: <code>[ListCrlsResponse](src/AmazonIam/Models/ListCrlsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListCrls2Error](src/AmazonIam/Errors/ListCrls2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCrlsResponse, ListCrls2Error&gt;&gt; ListCrls2AsResult(ListCrls2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7773,6 +10660,29 @@ catch (ApiException<ListEntitiesForPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListEntitiesForPolicyAsResult(new ListEntitiesForPolicyOperationRequest
+{
+    Body = new ActionListEntitiesForPolicyRequest { PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7791,6 +10701,8 @@ catch (ApiException<ListEntitiesForPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListEntitiesForPolicyError](src/AmazonIam/Errors/ListEntitiesForPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListEntitiesForPolicyError&gt;&gt; ListEntitiesForPolicyAsResult(ListEntitiesForPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7841,6 +10753,29 @@ catch (ApiException<ListInstanceProfileTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListInstanceProfileTagsAsResult(new ListInstanceProfileTagsOperationRequest
+{
+    Body = new ActionListInstanceProfileTagsRequest { InstanceProfileName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7859,6 +10794,8 @@ catch (ApiException<ListInstanceProfileTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListInstanceProfileTagsError](src/AmazonIam/Errors/ListInstanceProfileTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListInstanceProfileTagsError&gt;&gt; ListInstanceProfileTagsAsResult(ListInstanceProfileTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7909,6 +10846,29 @@ catch (ApiException<ListMfaDeviceTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListMfaDeviceTagsAsResult(new ListMfaDeviceTagsOperationRequest
+{
+    Body = new ActionListMfaDeviceTagsRequest { SerialNumber = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7927,6 +10887,8 @@ catch (ApiException<ListMfaDeviceTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListMfaDeviceTagsError](src/AmazonIam/Errors/ListMfaDeviceTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListMfaDeviceTagsError&gt;&gt; ListMfaDeviceTagsAsResult(ListMfaDeviceTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7977,6 +10939,30 @@ catch (ApiException<ListOpenIdConnectProviderTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListOpenIdConnectProviderTagsAsResult(
+    new ListOpenIdConnectProviderTagsOperationRequest
+    {
+        Body = new ActionListOpenIdConnectProviderTagsRequest { OpenIdConnectProviderArn = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7995,6 +10981,8 @@ catch (ApiException<ListOpenIdConnectProviderTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListOpenIdConnectProviderTagsError](src/AmazonIam/Errors/ListOpenIdConnectProviderTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListOpenIdConnectProviderTagsError&gt;&gt; ListOpenIdConnectProviderTagsAsResult(ListOpenIdConnectProviderTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8045,6 +11033,29 @@ catch (ApiException<ListOrganizationsFeaturesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListOrganizationsFeaturesAsResult(new ListOrganizationsFeaturesRequest
+{
+    Body = new ActionListOrganizationsFeaturesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8063,6 +11074,8 @@ catch (ApiException<ListOrganizationsFeaturesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListOrganizationsFeaturesError](src/AmazonIam/Errors/ListOrganizationsFeaturesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListOrganizationsFeaturesError&gt;&gt; ListOrganizationsFeaturesAsResult(ListOrganizationsFeaturesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8117,6 +11130,34 @@ catch (ApiException<ListPoliciesGrantingServiceAccessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListPoliciesGrantingServiceAccessAsResult(
+    new ListPoliciesGrantingServiceAccessOperationRequest
+    {
+        Body = new ActionListPoliciesGrantingServiceAccessRequest
+        {
+            Arn = "some example string",
+            ServiceNamespaces = ["some example string"],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8135,6 +11176,8 @@ catch (ApiException<ListPoliciesGrantingServiceAccessError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListPoliciesGrantingServiceAccessError](src/AmazonIam/Errors/ListPoliciesGrantingServiceAccessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListPoliciesGrantingServiceAccessError&gt;&gt; ListPoliciesGrantingServiceAccessAsResult(ListPoliciesGrantingServiceAccessOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8185,6 +11228,29 @@ catch (ApiException<ListPolicyTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListPolicyTagsAsResult(new ListPolicyTagsOperationRequest
+{
+    Body = new ActionListPolicyTagsRequest { PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8203,6 +11269,8 @@ catch (ApiException<ListPolicyTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListPolicyTagsError](src/AmazonIam/Errors/ListPolicyTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListPolicyTagsError&gt;&gt; ListPolicyTagsAsResult(ListPolicyTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8251,6 +11319,30 @@ catch (ApiException<ListProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListProfilesAsResult(new ListProfilesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8269,6 +11361,8 @@ catch (ApiException<ListProfilesError> ex)
 **OnSuccess**: <code>[ListProfilesResponse](src/AmazonIam/Models/ListProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListProfilesError](src/AmazonIam/Errors/ListProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProfilesResponse, ListProfilesError&gt;&gt; ListProfilesAsResult(ListProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8319,6 +11413,29 @@ catch (ApiException<ListRoleTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRoleTagsAsResult(new ListRoleTagsOperationRequest
+{
+    Body = new ActionListRoleTagsRequest { RoleName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8337,6 +11454,8 @@ catch (ApiException<ListRoleTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListRoleTagsError](src/AmazonIam/Errors/ListRoleTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListRoleTagsError&gt;&gt; ListRoleTagsAsResult(ListRoleTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8387,6 +11506,29 @@ catch (ApiException<ListSamlProviderTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSamlProviderTagsAsResult(new ListSamlProviderTagsOperationRequest
+{
+    Body = new ActionListSamlProviderTagsRequest { SamlProviderArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8405,6 +11547,8 @@ catch (ApiException<ListSamlProviderTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListSamlProviderTagsError](src/AmazonIam/Errors/ListSamlProviderTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSamlProviderTagsError&gt;&gt; ListSamlProviderTagsAsResult(ListSamlProviderTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8455,6 +11599,29 @@ catch (ApiException<ListServerCertificateTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServerCertificateTagsAsResult(new ListServerCertificateTagsOperationRequest
+{
+    Body = new ActionListServerCertificateTagsRequest { ServerCertificateName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8473,6 +11640,8 @@ catch (ApiException<ListServerCertificateTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListServerCertificateTagsError](src/AmazonIam/Errors/ListServerCertificateTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListServerCertificateTagsError&gt;&gt; ListServerCertificateTagsAsResult(ListServerCertificateTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8521,6 +11690,30 @@ catch (ApiException<ListSubjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSubjectsAsResult(new ListSubjectsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSubjectsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8539,6 +11732,8 @@ catch (ApiException<ListSubjectsError> ex)
 **OnSuccess**: <code>[ListSubjectsResponse](src/AmazonIam/Models/ListSubjectsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListSubjectsError](src/AmazonIam/Errors/ListSubjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSubjectsResponse, ListSubjectsError&gt;&gt; ListSubjectsAsResult(ListSubjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8590,6 +11785,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8608,6 +11830,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonIam/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonIam/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8656,6 +11880,30 @@ catch (ApiException<ListTrustAnchorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTrustAnchorsAsResult(new ListTrustAnchorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTrustAnchorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8674,6 +11922,8 @@ catch (ApiException<ListTrustAnchorsError> ex)
 **OnSuccess**: <code>[ListTrustAnchorsResponse](src/AmazonIam/Models/ListTrustAnchorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListTrustAnchorsError](src/AmazonIam/Errors/ListTrustAnchorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTrustAnchorsResponse, ListTrustAnchorsError&gt;&gt; ListTrustAnchorsAsResult(ListTrustAnchorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8724,6 +11974,29 @@ catch (ApiException<ListUserTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListUserTagsAsResult(new ListUserTagsOperationRequest
+{
+    Body = new ActionListUserTagsRequest { UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8742,6 +12015,8 @@ catch (ApiException<ListUserTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListUserTagsError](src/AmazonIam/Errors/ListUserTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListUserTagsError&gt;&gt; ListUserTagsAsResult(ListUserTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8795,6 +12070,32 @@ catch (ApiException<PutAccountPropertiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutAccountPropertiesAsResult(new PutAccountPropertiesOperationRequest
+{
+    Body = new ActionPutAccountPropertiesRequest
+    {
+        Properties = new Dictionary<string, string> { ["key"] = "some example string" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8813,6 +12114,8 @@ catch (ApiException<PutAccountPropertiesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[PutAccountPropertiesError](src/AmazonIam/Errors/PutAccountPropertiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAccountPropertiesError&gt;&gt; PutAccountPropertiesAsResult(PutAccountPropertiesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8869,6 +12172,38 @@ catch (ApiException<PutAttributeMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutAttributeMappingAsResult(new PutAttributeMappingRequest
+{
+    ProfileId = "some example string",
+    Body = new ProfilesMappingsRequest
+    {
+        CertificateField = "x509Subject",
+        MappingRules = [new MappingRule { Specifier = "CN" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutAttributeMappingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8887,6 +12222,8 @@ catch (ApiException<PutAttributeMappingError> ex)
 **OnSuccess**: <code>[PutAttributeMappingResponse](src/AmazonIam/Models/PutAttributeMappingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[PutAttributeMappingError](src/AmazonIam/Errors/PutAttributeMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutAttributeMappingResponse, PutAttributeMappingError&gt;&gt; PutAttributeMappingAsResult(PutAttributeMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8944,6 +12281,39 @@ catch (ApiException<PutNotificationSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutNotificationSettingsAsResult(new PutNotificationSettingsRequest
+{
+    Body = new PutNotificationsSettingsRequest
+    {
+        TrustAnchorId = "c2505e61-2fc1-4a18-9fcf-94e18a22928b",
+        NotificationSettings = [
+            new NotificationSetting { Enabled = true, Event = "END_ENTITY_CERTIFICATE_EXPIRY", Threshold = 10 },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutNotificationSettingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8962,6 +12332,8 @@ catch (ApiException<PutNotificationSettingsError> ex)
 **OnSuccess**: <code>[PutNotificationSettingsResponse](src/AmazonIam/Models/PutNotificationSettingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[PutNotificationSettingsError](src/AmazonIam/Errors/PutNotificationSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutNotificationSettingsResponse, PutNotificationSettingsError&gt;&gt; PutNotificationSettingsAsResult(PutNotificationSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9016,6 +12388,33 @@ catch (ApiException<PutRolePermissionsBoundaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutRolePermissionsBoundaryAsResult(new PutRolePermissionsBoundaryOperationRequest
+{
+    Body = new ActionPutRolePermissionsBoundaryRequest
+    {
+        RoleName = "some example string",
+        PermissionsBoundary = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9034,6 +12433,8 @@ catch (ApiException<PutRolePermissionsBoundaryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[PutRolePermissionsBoundaryError](src/AmazonIam/Errors/PutRolePermissionsBoundaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutRolePermissionsBoundaryError&gt;&gt; PutRolePermissionsBoundaryAsResult(PutRolePermissionsBoundaryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9088,6 +12489,33 @@ catch (ApiException<PutUserPermissionsBoundaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutUserPermissionsBoundaryAsResult(new PutUserPermissionsBoundaryOperationRequest
+{
+    Body = new ActionPutUserPermissionsBoundaryRequest
+    {
+        UserName = "some example string",
+        PermissionsBoundary = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9106,6 +12534,8 @@ catch (ApiException<PutUserPermissionsBoundaryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[PutUserPermissionsBoundaryError](src/AmazonIam/Errors/PutUserPermissionsBoundaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutUserPermissionsBoundaryError&gt;&gt; PutUserPermissionsBoundaryAsResult(PutUserPermissionsBoundaryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9161,6 +12591,34 @@ catch (ApiException<RemoveClientIdFromOpenIdConnectProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveClientIdFromOpenIdConnectProviderAsResult(
+    new RemoveClientIdFromOpenIdConnectProviderOperationRequest
+    {
+        Body = new ActionRemoveClientIdFromOpenIdConnectProviderRequest
+        {
+            OpenIdConnectProviderArn = "some example string",
+            ClientId = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9179,6 +12637,8 @@ catch (ApiException<RemoveClientIdFromOpenIdConnectProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RemoveClientIdFromOpenIdConnectProviderError](src/AmazonIam/Errors/RemoveClientIdFromOpenIdConnectProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveClientIdFromOpenIdConnectProviderError&gt;&gt; RemoveClientIdFromOpenIdConnectProviderAsResult(RemoveClientIdFromOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9234,6 +12694,37 @@ catch (ApiException<ResetNotificationSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ResetNotificationSettingsAsResult(new ResetNotificationSettingsRequest
+{
+    Body = new ResetNotificationsSettingsRequest
+    {
+        TrustAnchorId = "c2505e61-2fc1-4a18-9fcf-94e18a22928b",
+        NotificationSettingKeys = [new NotificationSettingKey { Event = "END_ENTITY_CERTIFICATE_EXPIRY" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResetNotificationSettingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9252,6 +12743,8 @@ catch (ApiException<ResetNotificationSettingsError> ex)
 **OnSuccess**: <code>[ResetNotificationSettingsResponse](src/AmazonIam/Models/ResetNotificationSettingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ResetNotificationSettingsError](src/AmazonIam/Errors/ResetNotificationSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResetNotificationSettingsResponse, ResetNotificationSettingsError&gt;&gt; ResetNotificationSettingsAsResult(ResetNotificationSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9308,6 +12801,35 @@ catch (ApiException<ResyncMfaDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ResyncMfaDeviceAsResult(new ResyncMfaDeviceOperationRequest
+{
+    Body = new ActionResyncMfaDeviceRequest
+    {
+        UserName = "some example string",
+        SerialNumber = "some example string",
+        AuthenticationCode1 = "some example string",
+        AuthenticationCode2 = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9326,6 +12848,8 @@ catch (ApiException<ResyncMfaDeviceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ResyncMfaDeviceError](src/AmazonIam/Errors/ResyncMfaDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ResyncMfaDeviceError&gt;&gt; ResyncMfaDeviceAsResult(ResyncMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9376,6 +12900,29 @@ catch (ApiException<SendDelegationTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SendDelegationTokenAsResult(new SendDelegationTokenOperationRequest
+{
+    Body = new ActionSendDelegationTokenRequest { DelegationRequestId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9394,6 +12941,8 @@ catch (ApiException<SendDelegationTokenError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[SendDelegationTokenError](src/AmazonIam/Errors/SendDelegationTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SendDelegationTokenError&gt;&gt; SendDelegationTokenAsResult(SendDelegationTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9448,6 +12997,33 @@ catch (ApiException<SetDefaultPolicyVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetDefaultPolicyVersionAsResult(new SetDefaultPolicyVersionOperationRequest
+{
+    Body = new ActionSetDefaultPolicyVersionRequest
+    {
+        PolicyArn = "some example string",
+        VersionId = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9466,6 +13042,8 @@ catch (ApiException<SetDefaultPolicyVersionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[SetDefaultPolicyVersionError](src/AmazonIam/Errors/SetDefaultPolicyVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetDefaultPolicyVersionError&gt;&gt; SetDefaultPolicyVersionAsResult(SetDefaultPolicyVersionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9519,6 +13097,33 @@ catch (ApiException<SetSecurityTokenServicePreferencesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetSecurityTokenServicePreferencesAsResult(
+    new SetSecurityTokenServicePreferencesOperationRequest
+    {
+        Body = new ActionSetSecurityTokenServicePreferencesRequest
+        {
+            GlobalEndpointTokenVersion = GlobalEndpointTokenVersion.V1Token,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9537,6 +13142,8 @@ catch (ApiException<SetSecurityTokenServicePreferencesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[SetSecurityTokenServicePreferencesError](src/AmazonIam/Errors/SetSecurityTokenServicePreferencesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetSecurityTokenServicePreferencesError&gt;&gt; SetSecurityTokenServicePreferencesAsResult(SetSecurityTokenServicePreferencesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9591,6 +13198,33 @@ catch (ApiException<SimulateCustomPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SimulateCustomPolicyAsResult(new SimulateCustomPolicyOperationRequest
+{
+    Body = new ActionSimulateCustomPolicyRequest
+    {
+        PolicyInputList = ["some example string"],
+        ActionNames = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9609,6 +13243,8 @@ catch (ApiException<SimulateCustomPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[SimulateCustomPolicyError](src/AmazonIam/Errors/SimulateCustomPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SimulateCustomPolicyError&gt;&gt; SimulateCustomPolicyAsResult(SimulateCustomPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9663,6 +13299,33 @@ catch (ApiException<SimulatePrincipalPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SimulatePrincipalPolicyAsResult(new SimulatePrincipalPolicyOperationRequest
+{
+    Body = new ActionSimulatePrincipalPolicyRequest
+    {
+        PolicySourceArn = "some example string",
+        ActionNames = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9681,6 +13344,8 @@ catch (ApiException<SimulatePrincipalPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[SimulatePrincipalPolicyError](src/AmazonIam/Errors/SimulatePrincipalPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SimulatePrincipalPolicyError&gt;&gt; SimulatePrincipalPolicyAsResult(SimulatePrincipalPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9729,6 +13394,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TagResourceAsResult(new TagResourceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetTooManyTagsException(out var payload))
+    {
+        // TODO: Handle 'payload' of type TooManyTagsException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9747,6 +13436,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonIam/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9795,6 +13486,30 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UntagResourceAsResult(new UntagResourceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9813,6 +13528,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonIam/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9867,6 +13584,33 @@ catch (ApiException<UpdateAssumeRolePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateAssumeRolePolicyAsResult(new UpdateAssumeRolePolicyOperationRequest
+{
+    Body = new ActionUpdateAssumeRolePolicyRequest
+    {
+        RoleName = "some example string",
+        PolicyDocument = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9885,6 +13629,8 @@ catch (ApiException<UpdateAssumeRolePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateAssumeRolePolicyError](src/AmazonIam/Errors/UpdateAssumeRolePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateAssumeRolePolicyError&gt;&gt; UpdateAssumeRolePolicyAsResult(UpdateAssumeRolePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9940,6 +13686,34 @@ catch (ApiException<UpdateOpenIdConnectProviderThumbprintError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateOpenIdConnectProviderThumbprintAsResult(
+    new UpdateOpenIdConnectProviderThumbprintOperationRequest
+    {
+        Body = new ActionUpdateOpenIdConnectProviderThumbprintRequest
+        {
+            OpenIdConnectProviderArn = "some example string",
+            ThumbprintList = ["some example string"],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9958,6 +13732,8 @@ catch (ApiException<UpdateOpenIdConnectProviderThumbprintError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateOpenIdConnectProviderThumbprintError](src/AmazonIam/Errors/UpdateOpenIdConnectProviderThumbprintError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateOpenIdConnectProviderThumbprintError&gt;&gt; UpdateOpenIdConnectProviderThumbprintAsResult(UpdateOpenIdConnectProviderThumbprintOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10012,6 +13788,33 @@ catch (ApiException<UpdateRoleDescriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRoleDescriptionAsResult(new UpdateRoleDescriptionOperationRequest
+{
+    Body = new ActionUpdateRoleDescriptionRequest
+    {
+        RoleName = "some example string",
+        Description = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10030,6 +13833,8 @@ catch (ApiException<UpdateRoleDescriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateRoleDescriptionError](src/AmazonIam/Errors/UpdateRoleDescriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateRoleDescriptionError&gt;&gt; UpdateRoleDescriptionAsResult(UpdateRoleDescriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10084,6 +13889,33 @@ catch (ApiException<UploadSshPublicKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UploadSshPublicKeyAsResult(new UploadSshPublicKeyOperationRequest
+{
+    Body = new ActionUploadSshPublicKeyRequest
+    {
+        UserName = "some example string",
+        SshPublicKeyBody = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10102,6 +13934,8 @@ catch (ApiException<UploadSshPublicKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UploadSshPublicKeyError](src/AmazonIam/Errors/UploadSshPublicKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UploadSshPublicKeyError&gt;&gt; UploadSshPublicKeyAsResult(UploadSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10157,6 +13991,34 @@ catch (ApiException<UploadServerCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UploadServerCertificateAsResult(new UploadServerCertificateOperationRequest
+{
+    Body = new ActionUploadServerCertificateRequest
+    {
+        ServerCertificateName = "some example string",
+        CertificateBody = "some example string",
+        PrivateKey = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10175,6 +14037,8 @@ catch (ApiException<UploadServerCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UploadServerCertificateError](src/AmazonIam/Errors/UploadServerCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UploadServerCertificateError&gt;&gt; UploadServerCertificateAsResult(UploadServerCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10225,6 +14089,29 @@ catch (ApiException<UploadSigningCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UploadSigningCertificateAsResult(new UploadSigningCertificateOperationRequest
+{
+    Body = new ActionUploadSigningCertificateRequest { CertificateBody = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10243,6 +14130,8 @@ catch (ApiException<UploadSigningCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UploadSigningCertificateError](src/AmazonIam/Errors/UploadSigningCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UploadSigningCertificateError&gt;&gt; UploadSigningCertificateAsResult(UploadSigningCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10301,6 +14190,29 @@ catch (ApiException<AttachRolePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.AttachRolePolicyAsResult(new AttachRolePolicyOperationRequest
+{
+    Body = new ActionAttachRolePolicyRequest { RoleName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10319,6 +14231,8 @@ catch (ApiException<AttachRolePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AttachRolePolicyError](src/AmazonIam/Errors/AttachRolePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachRolePolicyError&gt;&gt; AttachRolePolicyAsResult(AttachRolePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10373,6 +14287,29 @@ catch (ApiException<AttachUserPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.AttachUserPolicyAsResult(new AttachUserPolicyOperationRequest
+{
+    Body = new ActionAttachUserPolicyRequest { UserName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10391,6 +14328,8 @@ catch (ApiException<AttachUserPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AttachUserPolicyError](src/AmazonIam/Errors/AttachUserPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachUserPolicyError&gt;&gt; AttachUserPolicyAsResult(AttachUserPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10445,6 +14384,29 @@ catch (ApiException<CreatePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.CreatePolicyAsResult(new CreatePolicyOperationRequest
+{
+    Body = new ActionCreatePolicyRequest { PolicyName = "some example string", PolicyDocument = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10463,6 +14425,8 @@ catch (ApiException<CreatePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreatePolicyError](src/AmazonIam/Errors/CreatePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePolicyError&gt;&gt; CreatePolicyAsResult(CreatePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10513,6 +14477,29 @@ catch (ApiException<DeletePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.DeletePolicyAsResult(new DeletePolicyOperationRequest
+{
+    Body = new ActionDeletePolicyRequest { PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10531,6 +14518,8 @@ catch (ApiException<DeletePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeletePolicyError](src/AmazonIam/Errors/DeletePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePolicyError&gt;&gt; DeletePolicyAsResult(DeletePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10585,6 +14574,29 @@ catch (ApiException<DetachRolePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.DetachRolePolicyAsResult(new DetachRolePolicyOperationRequest
+{
+    Body = new ActionDetachRolePolicyRequest { RoleName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10603,6 +14615,8 @@ catch (ApiException<DetachRolePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DetachRolePolicyError](src/AmazonIam/Errors/DetachRolePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachRolePolicyError&gt;&gt; DetachRolePolicyAsResult(DetachRolePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10657,6 +14671,29 @@ catch (ApiException<DetachUserPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.DetachUserPolicyAsResult(new DetachUserPolicyOperationRequest
+{
+    Body = new ActionDetachUserPolicyRequest { UserName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10675,6 +14712,8 @@ catch (ApiException<DetachUserPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DetachUserPolicyError](src/AmazonIam/Errors/DetachUserPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachUserPolicyError&gt;&gt; DetachUserPolicyAsResult(DetachUserPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10725,6 +14764,29 @@ catch (ApiException<GetPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.GetPolicyAsResult(new GetPolicyOperationRequest
+{
+    Body = new ActionGetPolicyRequest { PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10743,6 +14805,8 @@ catch (ApiException<GetPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetPolicyError](src/AmazonIam/Errors/GetPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPolicyError&gt;&gt; GetPolicyAsResult(GetPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10790,6 +14854,29 @@ catch (ApiException<ListPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.ListPoliciesAsResult(new ListPoliciesOperationRequest
+{
+    Body = new ActionListPoliciesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10808,6 +14895,8 @@ catch (ApiException<ListPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListPoliciesError](src/AmazonIam/Errors/ListPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListPoliciesError&gt;&gt; ListPoliciesAsResult(ListPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10862,6 +14951,33 @@ catch (ApiException<TagPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.TagPolicyAsResult(new TagPolicyOperationRequest
+{
+    Body = new ActionTagPolicyRequest
+    {
+        PolicyArn = "some example string",
+        Tags = [new Tag { Key = "some example string", Value = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10880,6 +14996,8 @@ catch (ApiException<TagPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagPolicyError](src/AmazonIam/Errors/TagPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagPolicyError&gt;&gt; TagPolicyAsResult(TagPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10930,6 +15048,29 @@ catch (ApiException<UntagPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.UntagPolicyAsResult(new UntagPolicyOperationRequest
+{
+    Body = new ActionUntagPolicyRequest { PolicyArn = "some example string", TagKeys = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10948,6 +15089,8 @@ catch (ApiException<UntagPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagPolicyError](src/AmazonIam/Errors/UntagPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagPolicyError&gt;&gt; UntagPolicyAsResult(UntagPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11006,6 +15149,33 @@ catch (ApiException<CreatePolicyVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PolicyVersionApi.CreatePolicyVersionAsResult(new CreatePolicyVersionOperationRequest
+{
+    Body = new ActionCreatePolicyVersionRequest
+    {
+        PolicyArn = "some example string",
+        PolicyDocument = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11024,6 +15194,8 @@ catch (ApiException<CreatePolicyVersionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreatePolicyVersionError](src/AmazonIam/Errors/CreatePolicyVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePolicyVersionError&gt;&gt; CreatePolicyVersionAsResult(CreatePolicyVersionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11078,6 +15250,33 @@ catch (ApiException<DeletePolicyVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PolicyVersionApi.DeletePolicyVersionAsResult(new DeletePolicyVersionOperationRequest
+{
+    Body = new ActionDeletePolicyVersionRequest
+    {
+        PolicyArn = "some example string",
+        VersionId = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11096,6 +15295,8 @@ catch (ApiException<DeletePolicyVersionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeletePolicyVersionError](src/AmazonIam/Errors/DeletePolicyVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePolicyVersionError&gt;&gt; DeletePolicyVersionAsResult(DeletePolicyVersionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11150,6 +15351,29 @@ catch (ApiException<GetPolicyVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PolicyVersionApi.GetPolicyVersionAsResult(new GetPolicyVersionOperationRequest
+{
+    Body = new ActionGetPolicyVersionRequest { PolicyArn = "some example string", VersionId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11168,6 +15392,8 @@ catch (ApiException<GetPolicyVersionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetPolicyVersionError](src/AmazonIam/Errors/GetPolicyVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPolicyVersionError&gt;&gt; GetPolicyVersionAsResult(GetPolicyVersionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11218,6 +15444,29 @@ catch (ApiException<ListPolicyVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PolicyVersionApi.ListPolicyVersionsAsResult(new ListPolicyVersionsOperationRequest
+{
+    Body = new ActionListPolicyVersionsRequest { PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11236,6 +15485,8 @@ catch (ApiException<ListPolicyVersionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListPolicyVersionsError](src/AmazonIam/Errors/ListPolicyVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListPolicyVersionsError&gt;&gt; ListPolicyVersionsAsResult(ListPolicyVersionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11288,6 +15539,30 @@ catch (ApiException<CreateProfile2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profile.CreateProfile2AsResult(new CreateProfile2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11306,6 +15581,8 @@ catch (ApiException<CreateProfile2Error> ex)
 **OnSuccess**: <code>[ProfileDetailResponse](src/AmazonIam/Models/ProfileDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateProfile2Error](src/AmazonIam/Errors/CreateProfile2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileDetailResponse, CreateProfile2Error&gt;&gt; CreateProfile2AsResult(CreateProfile2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11354,6 +15631,30 @@ catch (ApiException<DeleteProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profile.DeleteProfileAsResult(new DeleteProfileRequest { ProfileId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11372,6 +15673,8 @@ catch (ApiException<DeleteProfileError> ex)
 **OnSuccess**: <code>[ProfileDetailResponse](src/AmazonIam/Models/ProfileDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteProfileError](src/AmazonIam/Errors/DeleteProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileDetailResponse, DeleteProfileError&gt;&gt; DeleteProfileAsResult(DeleteProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11420,6 +15723,30 @@ catch (ApiException<GetProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profile.GetProfileAsResult(new GetProfileRequest { ProfileId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11438,6 +15765,8 @@ catch (ApiException<GetProfileError> ex)
 **OnSuccess**: <code>[ProfileDetailResponse](src/AmazonIam/Models/ProfileDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetProfileError](src/AmazonIam/Errors/GetProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileDetailResponse, GetProfileError&gt;&gt; GetProfileAsResult(GetProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11486,6 +15815,30 @@ catch (ApiException<ListProfiles2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profile.ListProfiles2AsResult(new ListProfiles2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11504,6 +15857,8 @@ catch (ApiException<ListProfiles2Error> ex)
 **OnSuccess**: <code>[ListProfilesResponse](src/AmazonIam/Models/ListProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListProfiles2Error](src/AmazonIam/Errors/ListProfiles2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProfilesResponse, ListProfiles2Error&gt;&gt; ListProfiles2AsResult(ListProfiles2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11552,6 +15907,30 @@ catch (ApiException<UpdateProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profile.UpdateProfileAsResult(new UpdateProfileRequest { ProfileId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11570,6 +15949,8 @@ catch (ApiException<UpdateProfileError> ex)
 **OnSuccess**: <code>[ProfileDetailResponse](src/AmazonIam/Models/ProfileDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateProfileError](src/AmazonIam/Errors/UpdateProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileDetailResponse, UpdateProfileError&gt;&gt; UpdateProfileAsResult(UpdateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11628,6 +16009,29 @@ catch (ApiException<AttachRolePolicy2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RolePolicy.AttachRolePolicy2AsResult(new AttachRolePolicy2Request
+{
+    Body = new ActionAttachRolePolicyRequest { RoleName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11646,6 +16050,8 @@ catch (ApiException<AttachRolePolicy2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AttachRolePolicy2Error](src/AmazonIam/Errors/AttachRolePolicy2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachRolePolicy2Error&gt;&gt; AttachRolePolicy2AsResult(AttachRolePolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11700,6 +16106,29 @@ catch (ApiException<DeleteRolePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RolePolicy.DeleteRolePolicyAsResult(new DeleteRolePolicyOperationRequest
+{
+    Body = new ActionDeleteRolePolicyRequest { RoleName = "some example string", PolicyName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11718,6 +16147,8 @@ catch (ApiException<DeleteRolePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteRolePolicyError](src/AmazonIam/Errors/DeleteRolePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteRolePolicyError&gt;&gt; DeleteRolePolicyAsResult(DeleteRolePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11772,6 +16203,29 @@ catch (ApiException<DetachRolePolicy2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RolePolicy.DetachRolePolicy2AsResult(new DetachRolePolicy2Request
+{
+    Body = new ActionDetachRolePolicyRequest { RoleName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11790,6 +16244,8 @@ catch (ApiException<DetachRolePolicy2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DetachRolePolicy2Error](src/AmazonIam/Errors/DetachRolePolicy2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachRolePolicy2Error&gt;&gt; DetachRolePolicy2AsResult(DetachRolePolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11840,6 +16296,29 @@ catch (ApiException<GetRolePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RolePolicy.GetRolePolicyAsResult(new GetRolePolicyOperationRequest
+{
+    Body = new ActionGetRolePolicyRequest { RoleName = "some example string", PolicyName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11858,6 +16337,8 @@ catch (ApiException<GetRolePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetRolePolicyError](src/AmazonIam/Errors/GetRolePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetRolePolicyError&gt;&gt; GetRolePolicyAsResult(GetRolePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11908,6 +16389,29 @@ catch (ApiException<ListRolePoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RolePolicy.ListRolePoliciesAsResult(new ListRolePoliciesOperationRequest
+{
+    Body = new ActionListRolePoliciesRequest { RoleName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11926,6 +16430,8 @@ catch (ApiException<ListRolePoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListRolePoliciesError](src/AmazonIam/Errors/ListRolePoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListRolePoliciesError&gt;&gt; ListRolePoliciesAsResult(ListRolePoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11981,6 +16487,34 @@ catch (ApiException<PutRolePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RolePolicy.PutRolePolicyAsResult(new PutRolePolicyOperationRequest
+{
+    Body = new ActionPutRolePolicyRequest
+    {
+        RoleName = "some example string",
+        PolicyName = "some example string",
+        PolicyDocument = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11999,6 +16533,8 @@ catch (ApiException<PutRolePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[PutRolePolicyError](src/AmazonIam/Errors/PutRolePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutRolePolicyError&gt;&gt; PutRolePolicyAsResult(PutRolePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12057,6 +16593,33 @@ catch (ApiException<AddRoleToInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.AddRoleToInstanceProfileAsResult(new AddRoleToInstanceProfileOperationRequest
+{
+    Body = new ActionAddRoleToInstanceProfileRequest
+    {
+        InstanceProfileName = "some example string",
+        RoleName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12075,6 +16638,8 @@ catch (ApiException<AddRoleToInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AddRoleToInstanceProfileError](src/AmazonIam/Errors/AddRoleToInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddRoleToInstanceProfileError&gt;&gt; AddRoleToInstanceProfileAsResult(AddRoleToInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12125,6 +16690,29 @@ catch (ApiException<AssumeRole2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.AssumeRole2AsResult(new AssumeRole2Request
+{
+    Body = new ActionAssumeRoleRequest { RoleArn = "some example string", RoleSessionName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12143,6 +16731,8 @@ catch (ApiException<AssumeRole2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AssumeRole2Error](src/AmazonIam/Errors/AssumeRole2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssumeRole2Error&gt;&gt; AssumeRole2AsResult(AssumeRole2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12197,6 +16787,33 @@ catch (ApiException<CreateRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.CreateRoleAsResult(new CreateRoleOperationRequest
+{
+    Body = new ActionCreateRoleRequest
+    {
+        RoleName = "some example string",
+        AssumeRolePolicyDocument = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12215,6 +16832,8 @@ catch (ApiException<CreateRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateRoleError](src/AmazonIam/Errors/CreateRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateRoleError&gt;&gt; CreateRoleAsResult(CreateRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12265,6 +16884,29 @@ catch (ApiException<DeleteRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.DeleteRoleAsResult(new DeleteRoleOperationRequest
+{
+    Body = new ActionDeleteRoleRequest { RoleName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12283,6 +16925,8 @@ catch (ApiException<DeleteRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteRoleError](src/AmazonIam/Errors/DeleteRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteRoleError&gt;&gt; DeleteRoleAsResult(DeleteRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12333,6 +16977,29 @@ catch (ApiException<GetRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.GetRoleAsResult(new GetRoleOperationRequest
+{
+    Body = new ActionGetRoleRequest { RoleName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12351,6 +17018,8 @@ catch (ApiException<GetRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetRoleError](src/AmazonIam/Errors/GetRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetRoleError&gt;&gt; GetRoleAsResult(GetRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12398,6 +17067,29 @@ catch (ApiException<ListRolesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.ListRolesAsResult(new ListRolesOperationRequest
+{
+    Body = new ActionListRolesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12416,6 +17108,8 @@ catch (ApiException<ListRolesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListRolesError](src/AmazonIam/Errors/ListRolesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListRolesError&gt;&gt; ListRolesAsResult(ListRolesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12470,6 +17164,33 @@ catch (ApiException<RemoveRoleFromInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.RemoveRoleFromInstanceProfileAsResult(new RemoveRoleFromInstanceProfileOperationRequest
+{
+    Body = new ActionRemoveRoleFromInstanceProfileRequest
+    {
+        InstanceProfileName = "some example string",
+        RoleName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12488,6 +17209,8 @@ catch (ApiException<RemoveRoleFromInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RemoveRoleFromInstanceProfileError](src/AmazonIam/Errors/RemoveRoleFromInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveRoleFromInstanceProfileError&gt;&gt; RemoveRoleFromInstanceProfileAsResult(RemoveRoleFromInstanceProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12542,6 +17265,33 @@ catch (ApiException<TagRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.TagRoleAsResult(new TagRoleOperationRequest
+{
+    Body = new ActionTagRoleRequest
+    {
+        RoleName = "some example string",
+        Tags = [new Tag { Key = "some example string", Value = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12560,6 +17310,8 @@ catch (ApiException<TagRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagRoleError](src/AmazonIam/Errors/TagRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagRoleError&gt;&gt; TagRoleAsResult(TagRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12610,6 +17362,29 @@ catch (ApiException<UntagRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.UntagRoleAsResult(new UntagRoleOperationRequest
+{
+    Body = new ActionUntagRoleRequest { RoleName = "some example string", TagKeys = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12628,6 +17403,8 @@ catch (ApiException<UntagRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagRoleError](src/AmazonIam/Errors/UntagRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagRoleError&gt;&gt; UntagRoleAsResult(UntagRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12678,6 +17455,29 @@ catch (ApiException<UpdateRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Roles.UpdateRoleAsResult(new UpdateRoleOperationRequest
+{
+    Body = new ActionUpdateRoleRequest { RoleName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12696,6 +17496,8 @@ catch (ApiException<UpdateRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateRoleError](src/AmazonIam/Errors/UpdateRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateRoleError&gt;&gt; UpdateRoleAsResult(UpdateRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12754,6 +17556,33 @@ catch (ApiException<CreateSamlProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SamlProvider.CreateSamlProviderAsResult(new CreateSamlProviderOperationRequest
+{
+    Body = new ActionCreateSamlProviderRequest
+    {
+        SamlMetadataDocument = "some example string",
+        Name = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12772,6 +17601,8 @@ catch (ApiException<CreateSamlProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateSamlProviderError](src/AmazonIam/Errors/CreateSamlProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateSamlProviderError&gt;&gt; CreateSamlProviderAsResult(CreateSamlProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12822,6 +17653,29 @@ catch (ApiException<DeleteSamlProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SamlProvider.DeleteSamlProviderAsResult(new DeleteSamlProviderOperationRequest
+{
+    Body = new ActionDeleteSamlProviderRequest { SamlProviderArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12840,6 +17694,8 @@ catch (ApiException<DeleteSamlProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteSamlProviderError](src/AmazonIam/Errors/DeleteSamlProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSamlProviderError&gt;&gt; DeleteSamlProviderAsResult(DeleteSamlProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12890,6 +17746,29 @@ catch (ApiException<GetSamlProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SamlProvider.GetSamlProviderAsResult(new GetSamlProviderOperationRequest
+{
+    Body = new ActionGetSamlProviderRequest { SamlProviderArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12908,6 +17787,8 @@ catch (ApiException<GetSamlProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetSamlProviderError](src/AmazonIam/Errors/GetSamlProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSamlProviderError&gt;&gt; GetSamlProviderAsResult(GetSamlProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12958,6 +17839,29 @@ catch (ApiException<ListSamlProvidersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SamlProvider.ListSamlProvidersAsResult(new ListSamlProvidersRequest
+{
+    Body = new ActionListSamlProvidersRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12976,6 +17880,8 @@ catch (ApiException<ListSamlProvidersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListSamlProvidersError](src/AmazonIam/Errors/ListSamlProvidersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSamlProvidersError&gt;&gt; ListSamlProvidersAsResult(ListSamlProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13030,6 +17936,33 @@ catch (ApiException<TagSamlProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SamlProvider.TagSamlProviderAsResult(new TagSamlProviderOperationRequest
+{
+    Body = new ActionTagSamlProviderRequest
+    {
+        SamlProviderArn = "some example string",
+        Tags = [new Tag { Key = "some example string", Value = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13048,6 +17981,8 @@ catch (ApiException<TagSamlProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagSamlProviderError](src/AmazonIam/Errors/TagSamlProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagSamlProviderError&gt;&gt; TagSamlProviderAsResult(TagSamlProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13102,6 +18037,33 @@ catch (ApiException<UntagSamlProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SamlProvider.UntagSamlProviderAsResult(new UntagSamlProviderOperationRequest
+{
+    Body = new ActionUntagSamlProviderRequest
+    {
+        SamlProviderArn = "some example string",
+        TagKeys = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13120,6 +18082,8 @@ catch (ApiException<UntagSamlProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagSamlProviderError](src/AmazonIam/Errors/UntagSamlProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagSamlProviderError&gt;&gt; UntagSamlProviderAsResult(UntagSamlProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13170,6 +18134,29 @@ catch (ApiException<UpdateSamlProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SamlProvider.UpdateSamlProviderAsResult(new UpdateSamlProviderOperationRequest
+{
+    Body = new ActionUpdateSamlProviderRequest { SamlProviderArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13188,6 +18175,8 @@ catch (ApiException<UpdateSamlProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateSamlProviderError](src/AmazonIam/Errors/UpdateSamlProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateSamlProviderError&gt;&gt; UpdateSamlProviderAsResult(UpdateSamlProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13242,6 +18231,30 @@ catch (ApiException<DeleteServerCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerCertificateApi.DeleteServerCertificateAsResult(
+    new DeleteServerCertificateOperationRequest
+    {
+        Body = new ActionDeleteServerCertificateRequest { ServerCertificateName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13260,6 +18273,8 @@ catch (ApiException<DeleteServerCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteServerCertificateError](src/AmazonIam/Errors/DeleteServerCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteServerCertificateError&gt;&gt; DeleteServerCertificateAsResult(DeleteServerCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13310,6 +18325,29 @@ catch (ApiException<GetServerCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerCertificateApi.GetServerCertificateAsResult(new GetServerCertificateOperationRequest
+{
+    Body = new ActionGetServerCertificateRequest { ServerCertificateName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13328,6 +18366,8 @@ catch (ApiException<GetServerCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetServerCertificateError](src/AmazonIam/Errors/GetServerCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetServerCertificateError&gt;&gt; GetServerCertificateAsResult(GetServerCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13378,6 +18418,29 @@ catch (ApiException<ListServerCertificatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerCertificateApi.ListServerCertificatesAsResult(new ListServerCertificatesOperationRequest
+{
+    Body = new ActionListServerCertificatesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13396,6 +18459,8 @@ catch (ApiException<ListServerCertificatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListServerCertificatesError](src/AmazonIam/Errors/ListServerCertificatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListServerCertificatesError&gt;&gt; ListServerCertificatesAsResult(ListServerCertificatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13450,6 +18515,33 @@ catch (ApiException<TagServerCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerCertificateApi.TagServerCertificateAsResult(new TagServerCertificateOperationRequest
+{
+    Body = new ActionTagServerCertificateRequest
+    {
+        ServerCertificateName = "some example string",
+        Tags = [new Tag { Key = "some example string", Value = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13468,6 +18560,8 @@ catch (ApiException<TagServerCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagServerCertificateError](src/AmazonIam/Errors/TagServerCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagServerCertificateError&gt;&gt; TagServerCertificateAsResult(TagServerCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13522,6 +18616,33 @@ catch (ApiException<UntagServerCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerCertificateApi.UntagServerCertificateAsResult(new UntagServerCertificateOperationRequest
+{
+    Body = new ActionUntagServerCertificateRequest
+    {
+        ServerCertificateName = "some example string",
+        TagKeys = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13540,6 +18661,8 @@ catch (ApiException<UntagServerCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagServerCertificateError](src/AmazonIam/Errors/UntagServerCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagServerCertificateError&gt;&gt; UntagServerCertificateAsResult(UntagServerCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13590,6 +18713,30 @@ catch (ApiException<UpdateServerCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerCertificateApi.UpdateServerCertificateAsResult(
+    new UpdateServerCertificateOperationRequest
+    {
+        Body = new ActionUpdateServerCertificateRequest { ServerCertificateName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13608,6 +18755,8 @@ catch (ApiException<UpdateServerCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateServerCertificateError](src/AmazonIam/Errors/UpdateServerCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateServerCertificateError&gt;&gt; UpdateServerCertificateAsResult(UpdateServerCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13663,6 +18812,30 @@ catch (ApiException<GenerateServiceLastAccessedDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceLastAccessedDetail.GenerateServiceLastAccessedDetailsAsResult(
+    new GenerateServiceLastAccessedDetailsOperationRequest
+    {
+        Body = new ActionGenerateServiceLastAccessedDetailsRequest { Arn = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13681,6 +18854,8 @@ catch (ApiException<GenerateServiceLastAccessedDetailsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GenerateServiceLastAccessedDetailsError](src/AmazonIam/Errors/GenerateServiceLastAccessedDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GenerateServiceLastAccessedDetailsError&gt;&gt; GenerateServiceLastAccessedDetailsAsResult(GenerateServiceLastAccessedDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13732,6 +18907,30 @@ catch (ApiException<GetServiceLastAccessedDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceLastAccessedDetail.GetServiceLastAccessedDetailsAsResult(
+    new GetServiceLastAccessedDetailsOperationRequest
+    {
+        Body = new ActionGetServiceLastAccessedDetailsRequest { JobId = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13750,6 +18949,8 @@ catch (ApiException<GetServiceLastAccessedDetailsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetServiceLastAccessedDetailsError](src/AmazonIam/Errors/GetServiceLastAccessedDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetServiceLastAccessedDetailsError&gt;&gt; GetServiceLastAccessedDetailsAsResult(GetServiceLastAccessedDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13805,6 +19006,34 @@ catch (ApiException<GetServiceLastAccessedDetailsWithEntitiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceLastAccessedDetail.GetServiceLastAccessedDetailsWithEntitiesAsResult(
+    new GetServiceLastAccessedDetailsWithEntitiesOperationRequest
+    {
+        Body = new ActionGetServiceLastAccessedDetailsWithEntitiesRequest
+        {
+            JobId = "some example string",
+            ServiceNamespace = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13823,6 +19052,8 @@ catch (ApiException<GetServiceLastAccessedDetailsWithEntitiesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetServiceLastAccessedDetailsWithEntitiesError](src/AmazonIam/Errors/GetServiceLastAccessedDetailsWithEntitiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetServiceLastAccessedDetailsWithEntitiesError&gt;&gt; GetServiceLastAccessedDetailsWithEntitiesAsResult(GetServiceLastAccessedDetailsWithEntitiesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13882,6 +19113,34 @@ catch (ApiException<CreateServiceSpecificCredentialError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceSpecificCredentialApi.CreateServiceSpecificCredentialAsResult(
+    new CreateServiceSpecificCredentialOperationRequest
+    {
+        Body = new ActionCreateServiceSpecificCredentialRequest
+        {
+            UserName = "some example string",
+            ServiceName = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13900,6 +19159,8 @@ catch (ApiException<CreateServiceSpecificCredentialError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateServiceSpecificCredentialError](src/AmazonIam/Errors/CreateServiceSpecificCredentialError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateServiceSpecificCredentialError&gt;&gt; CreateServiceSpecificCredentialAsResult(CreateServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13954,6 +19215,30 @@ catch (ApiException<DeleteServiceSpecificCredentialError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceSpecificCredentialApi.DeleteServiceSpecificCredentialAsResult(
+    new DeleteServiceSpecificCredentialOperationRequest
+    {
+        Body = new ActionDeleteServiceSpecificCredentialRequest { ServiceSpecificCredentialId = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13972,6 +19257,8 @@ catch (ApiException<DeleteServiceSpecificCredentialError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteServiceSpecificCredentialError](src/AmazonIam/Errors/DeleteServiceSpecificCredentialError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteServiceSpecificCredentialError&gt;&gt; DeleteServiceSpecificCredentialAsResult(DeleteServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14023,6 +19310,27 @@ catch (ApiException<ListServiceSpecificCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceSpecificCredentialApi.ListServiceSpecificCredentialsAsResult(
+    new ListServiceSpecificCredentialsOperationRequest { Body = new ActionListServiceSpecificCredentialsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14041,6 +19349,8 @@ catch (ApiException<ListServiceSpecificCredentialsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListServiceSpecificCredentialsError](src/AmazonIam/Errors/ListServiceSpecificCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListServiceSpecificCredentialsError&gt;&gt; ListServiceSpecificCredentialsAsResult(ListServiceSpecificCredentialsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14095,6 +19405,30 @@ catch (ApiException<ResetServiceSpecificCredentialError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceSpecificCredentialApi.ResetServiceSpecificCredentialAsResult(
+    new ResetServiceSpecificCredentialOperationRequest
+    {
+        Body = new ActionResetServiceSpecificCredentialRequest { ServiceSpecificCredentialId = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14113,6 +19447,8 @@ catch (ApiException<ResetServiceSpecificCredentialError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ResetServiceSpecificCredentialError](src/AmazonIam/Errors/ResetServiceSpecificCredentialError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ResetServiceSpecificCredentialError&gt;&gt; ResetServiceSpecificCredentialAsResult(ResetServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14168,6 +19504,34 @@ catch (ApiException<UpdateServiceSpecificCredentialError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceSpecificCredentialApi.UpdateServiceSpecificCredentialAsResult(
+    new UpdateServiceSpecificCredentialOperationRequest
+    {
+        Body = new ActionUpdateServiceSpecificCredentialRequest
+        {
+            ServiceSpecificCredentialId = "some example string",
+            Status = StatusVariantFsloml.Active,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14186,6 +19550,8 @@ catch (ApiException<UpdateServiceSpecificCredentialError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateServiceSpecificCredentialError](src/AmazonIam/Errors/UpdateServiceSpecificCredentialError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateServiceSpecificCredentialError&gt;&gt; UpdateServiceSpecificCredentialAsResult(UpdateServiceSpecificCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14240,6 +19606,30 @@ catch (ApiException<DeleteSigningCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SigningCertificateApi.DeleteSigningCertificateAsResult(
+    new DeleteSigningCertificateOperationRequest
+    {
+        Body = new ActionDeleteSigningCertificateRequest { CertificateId = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14258,6 +19648,8 @@ catch (ApiException<DeleteSigningCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteSigningCertificateError](src/AmazonIam/Errors/DeleteSigningCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSigningCertificateError&gt;&gt; DeleteSigningCertificateAsResult(DeleteSigningCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14308,6 +19700,27 @@ catch (ApiException<ListSigningCertificatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SigningCertificateApi.ListSigningCertificatesAsResult(
+    new ListSigningCertificatesOperationRequest { Body = new ActionListSigningCertificatesRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14326,6 +19739,8 @@ catch (ApiException<ListSigningCertificatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListSigningCertificatesError](src/AmazonIam/Errors/ListSigningCertificatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSigningCertificatesError&gt;&gt; ListSigningCertificatesAsResult(ListSigningCertificatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14380,6 +19795,34 @@ catch (ApiException<UpdateSigningCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SigningCertificateApi.UpdateSigningCertificateAsResult(
+    new UpdateSigningCertificateOperationRequest
+    {
+        Body = new ActionUpdateSigningCertificateRequest
+        {
+            CertificateId = "some example string",
+            Status = StatusVariantTpbctm.Active,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14398,6 +19841,8 @@ catch (ApiException<UpdateSigningCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateSigningCertificateError](src/AmazonIam/Errors/UpdateSigningCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateSigningCertificateError&gt;&gt; UpdateSigningCertificateAsResult(UpdateSigningCertificateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14456,6 +19901,33 @@ catch (ApiException<DeleteSshPublicKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SshPublicKeyApi.DeleteSshPublicKeyAsResult(new DeleteSshPublicKeyOperationRequest
+{
+    Body = new ActionDeleteSshPublicKeyRequest
+    {
+        UserName = "some example string",
+        SshPublicKeyId = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14474,6 +19946,8 @@ catch (ApiException<DeleteSshPublicKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteSshPublicKeyError](src/AmazonIam/Errors/DeleteSshPublicKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSshPublicKeyError&gt;&gt; DeleteSshPublicKeyAsResult(DeleteSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14529,6 +20003,34 @@ catch (ApiException<GetSshPublicKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SshPublicKeyApi.GetSshPublicKeyAsResult(new GetSshPublicKeyOperationRequest
+{
+    Body = new ActionGetSshPublicKeyRequest
+    {
+        UserName = "some example string",
+        SshPublicKeyId = "some example string",
+        Encoding = Encoding.Ssh,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14547,6 +20049,8 @@ catch (ApiException<GetSshPublicKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetSshPublicKeyError](src/AmazonIam/Errors/GetSshPublicKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSshPublicKeyError&gt;&gt; GetSshPublicKeyAsResult(GetSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14597,6 +20101,29 @@ catch (ApiException<ListSshPublicKeysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SshPublicKeyApi.ListSshPublicKeysAsResult(new ListSshPublicKeysOperationRequest
+{
+    Body = new ActionListSshPublicKeysRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14615,6 +20142,8 @@ catch (ApiException<ListSshPublicKeysError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListSshPublicKeysError](src/AmazonIam/Errors/ListSshPublicKeysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSshPublicKeysError&gt;&gt; ListSshPublicKeysAsResult(ListSshPublicKeysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14670,6 +20199,34 @@ catch (ApiException<UpdateSshPublicKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SshPublicKeyApi.UpdateSshPublicKeyAsResult(new UpdateSshPublicKeyOperationRequest
+{
+    Body = new ActionUpdateSshPublicKeyRequest
+    {
+        UserName = "some example string",
+        SshPublicKeyId = "some example string",
+        Status = StatusVariantJnmtou.Active,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14688,6 +20245,8 @@ catch (ApiException<UpdateSshPublicKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateSshPublicKeyError](src/AmazonIam/Errors/UpdateSshPublicKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateSshPublicKeyError&gt;&gt; UpdateSshPublicKeyAsResult(UpdateSshPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14740,6 +20299,30 @@ catch (ApiException<CreateTrustAnchor2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustanchor.CreateTrustAnchor2AsResult(new CreateTrustAnchor2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustAnchorDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14758,6 +20341,8 @@ catch (ApiException<CreateTrustAnchor2Error> ex)
 **OnSuccess**: <code>[TrustAnchorDetailResponse](src/AmazonIam/Models/TrustAnchorDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateTrustAnchor2Error](src/AmazonIam/Errors/CreateTrustAnchor2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustAnchorDetailResponse, CreateTrustAnchor2Error&gt;&gt; CreateTrustAnchor2AsResult(CreateTrustAnchor2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14809,6 +20394,33 @@ catch (ApiException<DeleteTrustAnchorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustanchor.DeleteTrustAnchorAsResult(new DeleteTrustAnchorRequest
+{
+    TrustAnchorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustAnchorDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14827,6 +20439,8 @@ catch (ApiException<DeleteTrustAnchorError> ex)
 **OnSuccess**: <code>[TrustAnchorDetailResponse](src/AmazonIam/Models/TrustAnchorDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteTrustAnchorError](src/AmazonIam/Errors/DeleteTrustAnchorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustAnchorDetailResponse, DeleteTrustAnchorError&gt;&gt; DeleteTrustAnchorAsResult(DeleteTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14878,6 +20492,33 @@ catch (ApiException<GetTrustAnchorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustanchor.GetTrustAnchorAsResult(new GetTrustAnchorRequest
+{
+    TrustAnchorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustAnchorDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14896,6 +20537,8 @@ catch (ApiException<GetTrustAnchorError> ex)
 **OnSuccess**: <code>[TrustAnchorDetailResponse](src/AmazonIam/Models/TrustAnchorDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetTrustAnchorError](src/AmazonIam/Errors/GetTrustAnchorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustAnchorDetailResponse, GetTrustAnchorError&gt;&gt; GetTrustAnchorAsResult(GetTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14944,6 +20587,30 @@ catch (ApiException<ListTrustAnchors2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustanchor.ListTrustAnchors2AsResult(new ListTrustAnchors2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTrustAnchorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14962,6 +20629,8 @@ catch (ApiException<ListTrustAnchors2Error> ex)
 **OnSuccess**: <code>[ListTrustAnchorsResponse](src/AmazonIam/Models/ListTrustAnchorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListTrustAnchors2Error](src/AmazonIam/Errors/ListTrustAnchors2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTrustAnchorsResponse, ListTrustAnchors2Error&gt;&gt; ListTrustAnchors2AsResult(ListTrustAnchors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15013,6 +20682,33 @@ catch (ApiException<UpdateTrustAnchorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustanchor.UpdateTrustAnchorAsResult(new UpdateTrustAnchorRequest
+{
+    TrustAnchorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustAnchorDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15031,6 +20727,8 @@ catch (ApiException<UpdateTrustAnchorError> ex)
 **OnSuccess**: <code>[TrustAnchorDetailResponse](src/AmazonIam/Models/TrustAnchorDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateTrustAnchorError](src/AmazonIam/Errors/UpdateTrustAnchorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustAnchorDetailResponse, UpdateTrustAnchorError&gt;&gt; UpdateTrustAnchorAsResult(UpdateTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15089,6 +20787,29 @@ catch (ApiException<AttachUserPolicy2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserPolicy.AttachUserPolicy2AsResult(new AttachUserPolicy2Request
+{
+    Body = new ActionAttachUserPolicyRequest { UserName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15107,6 +20828,8 @@ catch (ApiException<AttachUserPolicy2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AttachUserPolicy2Error](src/AmazonIam/Errors/AttachUserPolicy2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AttachUserPolicy2Error&gt;&gt; AttachUserPolicy2AsResult(AttachUserPolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15161,6 +20884,29 @@ catch (ApiException<DeleteUserPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserPolicy.DeleteUserPolicyAsResult(new DeleteUserPolicyOperationRequest
+{
+    Body = new ActionDeleteUserPolicyRequest { UserName = "some example string", PolicyName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15179,6 +20925,8 @@ catch (ApiException<DeleteUserPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteUserPolicyError](src/AmazonIam/Errors/DeleteUserPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteUserPolicyError&gt;&gt; DeleteUserPolicyAsResult(DeleteUserPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15233,6 +20981,29 @@ catch (ApiException<DetachUserPolicy2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserPolicy.DetachUserPolicy2AsResult(new DetachUserPolicy2Request
+{
+    Body = new ActionDetachUserPolicyRequest { UserName = "some example string", PolicyArn = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15251,6 +21022,8 @@ catch (ApiException<DetachUserPolicy2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DetachUserPolicy2Error](src/AmazonIam/Errors/DetachUserPolicy2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachUserPolicy2Error&gt;&gt; DetachUserPolicy2AsResult(DetachUserPolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15301,6 +21074,29 @@ catch (ApiException<GetUserPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserPolicy.GetUserPolicyAsResult(new GetUserPolicyOperationRequest
+{
+    Body = new ActionGetUserPolicyRequest { UserName = "some example string", PolicyName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15319,6 +21115,8 @@ catch (ApiException<GetUserPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetUserPolicyError](src/AmazonIam/Errors/GetUserPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetUserPolicyError&gt;&gt; GetUserPolicyAsResult(GetUserPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15369,6 +21167,29 @@ catch (ApiException<ListUserPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserPolicy.ListUserPoliciesAsResult(new ListUserPoliciesOperationRequest
+{
+    Body = new ActionListUserPoliciesRequest { UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15387,6 +21208,8 @@ catch (ApiException<ListUserPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListUserPoliciesError](src/AmazonIam/Errors/ListUserPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListUserPoliciesError&gt;&gt; ListUserPoliciesAsResult(ListUserPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15442,6 +21265,34 @@ catch (ApiException<PutUserPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserPolicy.PutUserPolicyAsResult(new PutUserPolicyOperationRequest
+{
+    Body = new ActionPutUserPolicyRequest
+    {
+        UserName = "some example string",
+        PolicyName = "some example string",
+        PolicyDocument = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15460,6 +21311,8 @@ catch (ApiException<PutUserPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[PutUserPolicyError](src/AmazonIam/Errors/PutUserPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutUserPolicyError&gt;&gt; PutUserPolicyAsResult(PutUserPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15514,6 +21367,29 @@ catch (ApiException<AddUserToGroup2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.AddUserToGroup2AsResult(new AddUserToGroup2Request
+{
+    Body = new ActionAddUserToGroupRequest { GroupName = "some example string", UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15532,6 +21408,8 @@ catch (ApiException<AddUserToGroup2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[AddUserToGroup2Error](src/AmazonIam/Errors/AddUserToGroup2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddUserToGroup2Error&gt;&gt; AddUserToGroup2AsResult(AddUserToGroup2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15582,6 +21460,29 @@ catch (ApiException<CreateUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.CreateUserAsResult(new CreateUserOperationRequest
+{
+    Body = new ActionCreateUserRequest { UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15600,6 +21501,8 @@ catch (ApiException<CreateUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateUserError](src/AmazonIam/Errors/CreateUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateUserError&gt;&gt; CreateUserAsResult(CreateUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15650,6 +21553,29 @@ catch (ApiException<DeleteUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.DeleteUserAsResult(new DeleteUserOperationRequest
+{
+    Body = new ActionDeleteUserRequest { UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15668,6 +21594,8 @@ catch (ApiException<DeleteUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteUserError](src/AmazonIam/Errors/DeleteUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteUserError&gt;&gt; DeleteUserAsResult(DeleteUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15715,6 +21643,26 @@ catch (ApiException<GetUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.GetUserAsResult(new GetUserOperationRequest { Body = new ActionGetUserRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15733,6 +21681,8 @@ catch (ApiException<GetUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[GetUserError](src/AmazonIam/Errors/GetUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetUserError&gt;&gt; GetUserAsResult(GetUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15780,6 +21730,29 @@ catch (ApiException<ListUsersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.ListUsersAsResult(new ListUsersOperationRequest
+{
+    Body = new ActionListUsersRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15798,6 +21771,8 @@ catch (ApiException<ListUsersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[ListUsersError](src/AmazonIam/Errors/ListUsersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListUsersError&gt;&gt; ListUsersAsResult(ListUsersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15852,6 +21827,29 @@ catch (ApiException<RemoveUserFromGroup2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.RemoveUserFromGroup2AsResult(new RemoveUserFromGroup2Request
+{
+    Body = new ActionRemoveUserFromGroupRequest { GroupName = "some example string", UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15870,6 +21868,8 @@ catch (ApiException<RemoveUserFromGroup2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RemoveUserFromGroup2Error](src/AmazonIam/Errors/RemoveUserFromGroup2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveUserFromGroup2Error&gt;&gt; RemoveUserFromGroup2AsResult(RemoveUserFromGroup2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15924,6 +21924,33 @@ catch (ApiException<TagUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.TagUserAsResult(new TagUserOperationRequest
+{
+    Body = new ActionTagUserRequest
+    {
+        UserName = "some example string",
+        Tags = [new Tag { Key = "some example string", Value = "some example string" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15942,6 +21969,8 @@ catch (ApiException<TagUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[TagUserError](src/AmazonIam/Errors/TagUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagUserError&gt;&gt; TagUserAsResult(TagUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15992,6 +22021,29 @@ catch (ApiException<UntagUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.UntagUserAsResult(new UntagUserOperationRequest
+{
+    Body = new ActionUntagUserRequest { UserName = "some example string", TagKeys = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16010,6 +22062,8 @@ catch (ApiException<UntagUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UntagUserError](src/AmazonIam/Errors/UntagUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagUserError&gt;&gt; UntagUserAsResult(UntagUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16060,6 +22114,29 @@ catch (ApiException<UpdateUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.UpdateUserAsResult(new UpdateUserOperationRequest
+{
+    Body = new ActionUpdateUserRequest { UserName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16078,6 +22155,8 @@ catch (ApiException<UpdateUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[UpdateUserError](src/AmazonIam/Errors/UpdateUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateUserError&gt;&gt; UpdateUserAsResult(UpdateUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16132,6 +22211,29 @@ catch (ApiException<CreateVirtualMfaDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VirtualMfaDeviceApi.CreateVirtualMfaDeviceAsResult(new CreateVirtualMfaDeviceOperationRequest
+{
+    Body = new ActionCreateVirtualMfaDeviceRequest { VirtualMfaDeviceName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16150,6 +22252,8 @@ catch (ApiException<CreateVirtualMfaDeviceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[CreateVirtualMfaDeviceError](src/AmazonIam/Errors/CreateVirtualMfaDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateVirtualMfaDeviceError&gt;&gt; CreateVirtualMfaDeviceAsResult(CreateVirtualMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16200,6 +22304,29 @@ catch (ApiException<DeleteVirtualMfaDeviceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VirtualMfaDeviceApi.DeleteVirtualMfaDeviceAsResult(new DeleteVirtualMfaDeviceOperationRequest
+{
+    Body = new ActionDeleteVirtualMfaDeviceRequest { SerialNumber = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16218,6 +22345,8 @@ catch (ApiException<DeleteVirtualMfaDeviceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[DeleteVirtualMfaDeviceError](src/AmazonIam/Errors/DeleteVirtualMfaDeviceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteVirtualMfaDeviceError&gt;&gt; DeleteVirtualMfaDeviceAsResult(DeleteVirtualMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16265,6 +22394,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VirtualMfaDeviceApi.ListVirtualMfaDevicesAsResult(new ListVirtualMfaDevicesOperationRequest
+{
+    Body = new ActionListVirtualMfaDevicesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16283,6 +22432,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonIam/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonIam/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; ListVirtualMfaDevicesAsResult(ListVirtualMfaDevicesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

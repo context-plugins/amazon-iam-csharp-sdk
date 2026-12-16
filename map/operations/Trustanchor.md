@@ -12,6 +12,7 @@ Accessor: `client.Trustanchor` · Source: `src/AmazonIam/Api/Trustanchor.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateTrustAnchor2(CreateTrustAnchor2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TrustAnchorDetailResponse`
+- **Result**: `Task<ApiResult<TrustAnchorDetailResponse, CreateTrustAnchor2Error>> CreateTrustAnchor2AsResult(CreateTrustAnchor2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTrustAnchor2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Trustanchor` · Source: `src/AmazonIam/Api/Trustanchor.cs` · 
 - **Signature**: `DeleteTrustAnchor(DeleteTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TrustAnchorId`
 - **Returns**: `TrustAnchorDetailResponse`
+- **Result**: `Task<ApiResult<TrustAnchorDetailResponse, DeleteTrustAnchorError>> DeleteTrustAnchorAsResult(DeleteTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTrustAnchorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Trustanchor` · Source: `src/AmazonIam/Api/Trustanchor.cs` · 
 - **Signature**: `GetTrustAnchor(GetTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TrustAnchorId`
 - **Returns**: `TrustAnchorDetailResponse`
+- **Result**: `Task<ApiResult<TrustAnchorDetailResponse, GetTrustAnchorError>> GetTrustAnchorAsResult(GetTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTrustAnchorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Trustanchor` · Source: `src/AmazonIam/Api/Trustanchor.cs` · 
 - **Signature**: `ListTrustAnchors2(ListTrustAnchors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `pageSize` ← `PageSize`
 - **Returns**: `ListTrustAnchorsResponse`
+- **Result**: `Task<ApiResult<ListTrustAnchorsResponse, ListTrustAnchors2Error>> ListTrustAnchors2AsResult(ListTrustAnchors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTrustAnchors2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,6 +94,7 @@ Accessor: `client.Trustanchor` · Source: `src/AmazonIam/Api/Trustanchor.cs` · 
 - **Signature**: `UpdateTrustAnchor(UpdateTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TrustAnchorId`
 - **Returns**: `TrustAnchorDetailResponse`
+- **Result**: `Task<ApiResult<TrustAnchorDetailResponse, UpdateTrustAnchorError>> UpdateTrustAnchorAsResult(UpdateTrustAnchorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTrustAnchorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

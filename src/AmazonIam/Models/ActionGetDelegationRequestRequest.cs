@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetDelegationRequestRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetDelegationRequest";
+    public string Action { get; private init; } = "GetDelegationRequest";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The unique identifier of the delegation request to retrieve.

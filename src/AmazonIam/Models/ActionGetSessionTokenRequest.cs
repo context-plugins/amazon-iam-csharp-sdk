@@ -5,11 +5,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetSessionTokenRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetSessionToken";
+    public string Action { get; private init; } = "GetSessionToken";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     /// <summary>
     /// The duration, in seconds, that the credentials should remain valid. Acceptable durations for IAM user sessions range from 900 seconds (15 minutes) to 129,600 seconds (36 hours), with 43,200 seconds (12 hours) as the default. Sessions for Amazon Web Services account owners are restricted to a maximum of 3,600 seconds (one hour). If the duration is longer than one hour, the session for Amazon Web Services account owners defaults to one hour.

@@ -8,11 +8,13 @@ namespace AmazonIam.Models;
 
 public record ActionAssumeRoleWithSamlRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "AssumeRoleWithSAML";
+    public string Action { get; private init; } = "AssumeRoleWithSAML";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the role that the caller is assuming.

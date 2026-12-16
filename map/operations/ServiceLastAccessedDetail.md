@@ -12,6 +12,7 @@ Accessor: `client.ServiceLastAccessedDetail` · Source: `src/AmazonIam/Api/Servi
 - **Signature**: `GenerateServiceLastAccessedDetails(GenerateServiceLastAccessedDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GenerateServiceLastAccessedDetailsError>> GenerateServiceLastAccessedDetailsAsResult(GenerateServiceLastAccessedDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GenerateServiceLastAccessedDetailsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.ServiceLastAccessedDetail` · Source: `src/AmazonIam/Api/Servi
 - **Signature**: `GetServiceLastAccessedDetails(GetServiceLastAccessedDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetServiceLastAccessedDetailsError>> GetServiceLastAccessedDetailsAsResult(GetServiceLastAccessedDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetServiceLastAccessedDetailsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.ServiceLastAccessedDetail` · Source: `src/AmazonIam/Api/Servi
 - **Signature**: `GetServiceLastAccessedDetailsWithEntities(GetServiceLastAccessedDetailsWithEntitiesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetServiceLastAccessedDetailsWithEntitiesError>> GetServiceLastAccessedDetailsWithEntitiesAsResult(GetServiceLastAccessedDetailsWithEntitiesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetServiceLastAccessedDetailsWithEntitiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

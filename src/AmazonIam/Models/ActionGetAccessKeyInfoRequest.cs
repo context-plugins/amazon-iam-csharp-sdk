@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetAccessKeyInfoRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetAccessKeyInfo";
+    public string Action { get; private init; } = "GetAccessKeyInfo";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     /// <summary>
     /// The identifier of an access key. This parameter allows (through its regex pattern) a string of characters that can consist of any upper- or lowercase letter or digit.

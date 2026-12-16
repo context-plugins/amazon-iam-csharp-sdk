@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionDeleteSamlProviderRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DeleteSAMLProvider";
+    public string Action { get; private init; } = "DeleteSAMLProvider";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the SAML provider to delete.

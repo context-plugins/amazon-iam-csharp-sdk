@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionUpdateRoleDescriptionRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "UpdateRoleDescription";
+    public string Action { get; private init; } = "UpdateRoleDescription";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The name of the role that you want to modify.

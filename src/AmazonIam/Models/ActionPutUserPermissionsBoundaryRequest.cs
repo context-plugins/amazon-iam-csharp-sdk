@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionPutUserPermissionsBoundaryRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "PutUserPermissionsBoundary";
+    public string Action { get; private init; } = "PutUserPermissionsBoundary";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The name (friendly name, not ARN) of the IAM user for which you want to set the permissions boundary.

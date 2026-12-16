@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionRemoveClientIdFromOpenIdConnectProviderRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "RemoveClientIDFromOpenIDConnectProvider";
+    public string Action { get; private init; } = "RemoveClientIDFromOpenIDConnectProvider";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the IAM OIDC provider resource to remove the client ID from. You can get a list of OIDC provider ARNs by using the ListOpenIDConnectProviders operation. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.

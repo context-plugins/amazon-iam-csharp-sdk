@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionChangePasswordRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ChangePassword";
+    public string Action { get; private init; } = "ChangePassword";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The IAM user's current password.

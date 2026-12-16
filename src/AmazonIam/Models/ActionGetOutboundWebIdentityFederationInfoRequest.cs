@@ -5,11 +5,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetOutboundWebIdentityFederationInfoRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetOutboundWebIdentityFederationInfo";
+    public string Action { get; private init; } = "GetOutboundWebIdentityFederationInfo";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

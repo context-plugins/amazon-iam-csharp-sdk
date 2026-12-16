@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetDelegatedAccessTokenRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetDelegatedAccessToken";
+    public string Action { get; private init; } = "GetDelegatedAccessToken";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     /// <summary>
     /// The token to exchange for temporary Amazon Web Services credentials. This token must be valid and unexpired at the time of the request.

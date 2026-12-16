@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionAssumeRootRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "AssumeRoot";
+    public string Action { get; private init; } = "AssumeRoot";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     /// <summary>
     /// The member account principal ARN or account ID.

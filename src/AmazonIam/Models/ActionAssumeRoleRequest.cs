@@ -8,11 +8,13 @@ namespace AmazonIam.Models;
 
 public record ActionAssumeRoleRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "AssumeRole";
+    public string Action { get; private init; } = "AssumeRole";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2011-06-15";
+    public string Version { get; private init; } = "2011-06-15";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the role to assume.

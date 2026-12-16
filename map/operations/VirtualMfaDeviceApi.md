@@ -12,6 +12,7 @@ Accessor: `client.VirtualMfaDeviceApi` · Source: `src/AmazonIam/Api/VirtualMfaD
 - **Signature**: `CreateVirtualMfaDevice(CreateVirtualMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateVirtualMfaDeviceError>> CreateVirtualMfaDeviceAsResult(CreateVirtualMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateVirtualMfaDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.VirtualMfaDeviceApi` · Source: `src/AmazonIam/Api/VirtualMfaD
 - **Signature**: `DeleteVirtualMfaDevice(DeleteVirtualMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteVirtualMfaDeviceError>> DeleteVirtualMfaDeviceAsResult(DeleteVirtualMfaDeviceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteVirtualMfaDeviceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.VirtualMfaDeviceApi` · Source: `src/AmazonIam/Api/VirtualMfaD
 - **Signature**: `ListVirtualMfaDevices(ListVirtualMfaDevicesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> ListVirtualMfaDevicesAsResult(ListVirtualMfaDevicesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

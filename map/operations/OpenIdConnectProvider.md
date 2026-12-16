@@ -12,6 +12,7 @@ Accessor: `client.OpenIdConnectProvider` · Source: `src/AmazonIam/Api/OpenIdCon
 - **Signature**: `CreateOpenIdConnectProvider(CreateOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateOpenIdConnectProviderError>> CreateOpenIdConnectProviderAsResult(CreateOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOpenIdConnectProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.OpenIdConnectProvider` · Source: `src/AmazonIam/Api/OpenIdCon
 - **Signature**: `DeleteOpenIdConnectProvider(DeleteOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteOpenIdConnectProviderError>> DeleteOpenIdConnectProviderAsResult(DeleteOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteOpenIdConnectProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.OpenIdConnectProvider` · Source: `src/AmazonIam/Api/OpenIdCon
 - **Signature**: `GetOpenIdConnectProvider(GetOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetOpenIdConnectProviderError>> GetOpenIdConnectProviderAsResult(GetOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOpenIdConnectProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.OpenIdConnectProvider` · Source: `src/AmazonIam/Api/OpenIdCon
 - **Signature**: `ListOpenIdConnectProviders(ListOpenIdConnectProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListOpenIdConnectProvidersError>> ListOpenIdConnectProvidersAsResult(ListOpenIdConnectProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListOpenIdConnectProvidersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.OpenIdConnectProvider` · Source: `src/AmazonIam/Api/OpenIdCon
 - **Signature**: `TagOpenIdConnectProvider(TagOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagOpenIdConnectProviderError>> TagOpenIdConnectProviderAsResult(TagOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagOpenIdConnectProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.OpenIdConnectProvider` · Source: `src/AmazonIam/Api/OpenIdCon
 - **Signature**: `UntagOpenIdConnectProvider(UntagOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagOpenIdConnectProviderError>> UntagOpenIdConnectProviderAsResult(UntagOpenIdConnectProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagOpenIdConnectProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

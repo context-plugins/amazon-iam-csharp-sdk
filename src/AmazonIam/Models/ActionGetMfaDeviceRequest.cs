@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionGetMfaDeviceRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "GetMFADevice";
+    public string Action { get; private init; } = "GetMFADevice";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// Serial number that uniquely identifies the MFA device. For this API, we only accept FIDO security key ARNs.

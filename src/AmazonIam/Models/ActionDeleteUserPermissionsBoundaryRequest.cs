@@ -6,11 +6,13 @@ namespace AmazonIam.Models;
 
 public record ActionDeleteUserPermissionsBoundaryRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DeleteUserPermissionsBoundary";
+    public string Action { get; private init; } = "DeleteUserPermissionsBoundary";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The name (friendly name, not ARN) of the IAM user from which you want to remove the permissions boundary.

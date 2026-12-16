@@ -5,11 +5,13 @@ namespace AmazonIam.Models;
 
 public record ActionUpdateAccountPasswordPolicyRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "UpdateAccountPasswordPolicy";
+    public string Action { get; private init; } = "UpdateAccountPasswordPolicy";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2010-05-08";
+    public string Version { get; private init; } = "2010-05-08";
 
     /// <summary>
     /// The minimum number of characters allowed in an IAM user password. If you do not specify a value for this parameter, then the operation uses the default value of 6.
